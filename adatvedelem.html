@@ -52,7 +52,7 @@ footer a{color:var(--purple)}
 
 <div class="doc-wrap">
   <h1>Adatkezelési Tájékoztató</h1>
-  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. október 27. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
+  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. november 29. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
 
   <h2>1. Az adatkezelő</h2>
   <p><strong>Megnevezés:</strong> Kepecs Nátán egyéni vállalkozó<br>
@@ -165,8 +165,23 @@ footer a{color:var(--purple)}
       <td>Jogos érdek</td>
       <td>90 nap</td>
     </tr>
+    <tr>
+      <td>Ügyféltámogatási levelezés</td>
+      <td>Név, e-mail cím, a levél tartalma</td>
+      <td>Kérdések, kérések megválaszolása</td>
+      <td>Jogos érdek, illetve szerződés teljesítése</td>
+      <td>Az utolsó levélváltástól számított 2 évig</td>
+    </tr>
+    <tr>
+      <td>Üzleti megkeresés</td>
+      <td>Ingatlankezelő cégek neve, kapcsolattartó neve, üzleti e-mail címe és telefonszáma</td>
+      <td>A szolgáltatás bemutatása ingatlankezelő cégeknek</td>
+      <td>Jogos érdek (bármikor tiltakozhat, és leiratkozhat)</td>
+      <td>Az utolsó kapcsolatfelvételtől számított 1 évig, tiltakozás vagy leiratkozás esetén azonnal töröljük</td>
+    </tr>
   </table>
   </div>
+  <p>Különleges (pl. egészségügyi) adatot nem kezelünk, és kizárólag automatizált döntést nem hozunk.</p>
 
   <h3>Megőrzés az előfizetés megszűnése, illetve a próbaidőszak lejárta után</h3>
   <p>Ha az előfizetés megszűnik (lemondás esetén a kifizetett számlázási időszak végén), vagy a próbaidőszak előfizetés nélkül lejár, a fiókot zároljuk, és a bérlői portál, valamint a hibabejelentő linkek nem érhetők el. Az adatokat ettől számítva 90 napig megőrizzük, hogy a Felhasználó előfizetéssel folytathassa a használatot, vagy letölthesse az adatait (bejelentkezés után az „Adataim letöltése (JSON)” gombbal; a feltöltött fájlok kiadása az info@kezeld.hu címen kérhető).</p>
@@ -194,7 +209,7 @@ footer a{color:var(--purple)}
     <tr>
       <td><strong>Supabase</strong> (supabase.com)</td>
       <td>Adatbázis — felhasználói és ingatlanadatok tárolása</td>
-      <td>EU</td>
+      <td>EU (Németország, Frankfurt)</td>
     </tr>
     <tr>
       <td><strong>Railway</strong> (railway.app)</td>
@@ -204,7 +219,7 @@ footer a{color:var(--purple)}
     <tr>
       <td><strong>Stripe</strong> (stripe.com)</td>
       <td>Fizetésfeldolgozás — kártyadatokat mi soha nem látjuk</td>
-      <td>USA (EU–USA DPF keretrendszer)</td>
+      <td>Stripe Payments Europe, Ltd. (Írország); egyes adatokat a Stripe, Inc. (USA) is kezel, EU–USA DPF alapján</td>
     </tr>
     <tr>
       <td><strong>Sentry</strong> (sentry.io)</td>
@@ -213,7 +228,7 @@ footer a{color:var(--purple)}
     </tr>
     <tr>
       <td><strong>Cloudflare</strong> (cloudflare.com)</td>
-      <td>DNS, CDN, e-mail-routing, Turnstile CAPTCHA (bejelentkezési és regisztrációs védelem), süti nélküli látogatottsági analitika (Web Analytics)</td>
+      <td>DNS, CDN, Turnstile CAPTCHA (bejelentkezési és regisztrációs védelem), süti nélküli látogatottsági analitika (Web Analytics)</td>
       <td>EU/USA (globális CDN)</td>
     </tr>
     <tr>
@@ -233,13 +248,23 @@ footer a{color:var(--purple)}
     </tr>
     <tr>
       <td><strong>ImprovMX</strong> (improvmx.com)</td>
-      <td>E-mail továbbítás (kezeld.hu postafiók → üzemeltető)</td>
+      <td>Bejövő e-mailek továbbítása (a kezeld.hu címekre, pl. info@kezeld.hu küldött levelek → üzemeltető postafiókja)</td>
       <td>USA (standard SCCs védelemmel)</td>
     </tr>
     <tr>
       <td><strong>Bunny Fonts</strong> (bunny.net)</td>
       <td>Betűtípus betöltése a weboldalon (Inter)</td>
       <td>EU (Ausztria) — GDPR-kompatibilis</td>
+    </tr>
+    <tr>
+      <td><strong>jsDelivr</strong> (cdn.jsdelivr.net)</td>
+      <td>Nyílt forrású programkönyvtárak betöltése az alkalmazásban — csak technikai adat (IP-cím)</td>
+      <td>Globális CDN</td>
+    </tr>
+    <tr>
+      <td><strong>Google</strong> (Gmail)</td>
+      <td>Az info@kezeld.hu címre érkező levelek fogadása és tárolása az üzemeltető postafiókjában</td>
+      <td>USA (EU–USA DPF keretrendszer)</td>
     </tr>
   </table>
   </div>
@@ -267,12 +292,20 @@ footer a{color:var(--purple)}
     <li><strong>Tiltakozás joga</strong> – tiltakozhat a jogos érdeken alapuló adatkezelés ellen</li>
     <li><strong>Korlátozás joga</strong> – kérheti az adatkezelés korlátozását</li>
   </ul>
-  <p>Kérelmét az <a href="mailto:info@kezeld.hu">info@kezeld.hu</a> e-mail-címre küldheti. A kérelmeket 30 napon belül teljesítjük.</p>
+  <p>Kérelmét az <a href="mailto:info@kezeld.hu">info@kezeld.hu</a> e-mail-címre küldheti. A kérelmeket legkésőbb egy hónapon belül teljesítjük; ez indokolt esetben (pl. a kérelem bonyolultsága miatt) további két hónappal meghosszabbítható, amiről az első hónapon belül tájékoztatjuk.</p>
   <p>Panasz esetén a Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH) fordulhat: <a href="https://www.naih.hu" target="_blank" rel="noopener">www.naih.hu</a></p>
+  <p>Jogai megsértése esetén bírósághoz is fordulhat (GDPR 79. cikk, Infotv. 23. §). A per elbírálása a törvényszék hatáskörébe tartozik; a pert – választása szerint – a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.</p>
 
   <h2>6. Sütik (cookie-k) és böngésző-tároló</h2>
   <p>Az oldal működéséhez szükséges böngésző-tárolót (sessionStorage és localStorage) használunk a bejelentkezési állapot és felhasználói beállítások (nyelv, téma) tárolásához. Ezek kizárólag a saját böngészőjében tárolódnak, szerverre nem kerülnek átküldésre minden kérésnél. Saját HTTP sütit nem állítunk be — kivéve, amikor a Cloudflare biztonsági szolgáltatása (DDoS védelem, Turnstile CAPTCHA) átmeneti, kizárólag biztonsági célú sütit használ (<code>__cf_bm</code>, <code>cf_chl_*</code>), valamint amikor a Stripe fizetési felülete bekapcsol a csalásmegelőzéshez (<code>__stripe_mid</code>, <code>__stripe_sid</code>). Ezek a sütik az ePrivacy irányelv és a GDPR szerint feltétlenül szükségesnek minősülnek, így nem igényelnek hozzájárulást.</p>
-  <p>Harmadik fél marketing- vagy nyomkövetési sütiket nem alkalmazunk.</p>
+  <h3>Marketing-mérés (Meta Pixel) — csak hozzájárulással</h3>
+  <p>Ha a süti-sávon az „Elfogadom” gombot választja, a Meta Platforms Ireland Ltd. (Facebook, Instagram) mérőkódját (Meta Pixel) betöltjük. Ez a kezdőlapon (kezeld.hu) az oldalmegtekintést, az alkalmazásban pedig kizárólag a sikeres regisztráció tényét jelzi a Meta felé, hogy hirdetéseink hatékonyságát mérni tudjuk. A bejelentkezés utáni használatot, a rögzített tartalmat (ingatlanok, bérlők, dokumentumok) és a bérlői portált nem méri. Hozzájárulás nélkül, illetve az „Elutasítom” választása esetén a kód nem töltődik be.</p>
+  <ul>
+    <li><strong>Kezelt adatok:</strong> IP-cím, böngésző- és eszközadatok, a meglátogatott oldal, az esemény (oldalmegtekintés, regisztráció) időpontja, valamint a Meta által elhelyezett sütik (pl. <code>_fbp</code>).</li>
+    <li><strong>Jogalap:</strong> az Ön hozzájárulása (GDPR 6. cikk (1) a) pont), amelyet bármikor visszavonhat a lábléc „Süti-beállítások” linkjén; a visszavonás nem érinti a korábbi adatkezelés jogszerűségét.</li>
+    <li><strong>Szerepek és adattovábbítás:</strong> az adatok gyűjtésében és továbbításában a kezeld.hu és a Meta közös adatkezelő; a Meta a továbbiakban saját adatkezelőként jár el (lásd a Meta adatvédelmi szabályzatát: <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>). Az adatok az USA-ba is továbbításra kerülhetnek, az EU–USA adatvédelmi keretrendszer (DPF) alapján.</li>
+  </ul>
+  <p>Ezen kívül harmadik fél marketing- vagy nyomkövetési sütit nem alkalmazunk.</p>
   <p>A betűtípusokat (Inter) az EU-székhelyű Bunny Fonts (bunny.net) szolgáltatón keresztül töltjük be, amely nem osztja meg az Ön IP-címét harmadik féllel, és nem állít be sütit.</p>
 
   <h2>7. Adatbiztonság és hozzáférés</h2>
