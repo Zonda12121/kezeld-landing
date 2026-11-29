@@ -8,9 +8,8 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Bérlői portál — kezeld.hu</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet">
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dc3176de08c54bd687c3d4f77936e287"}'></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -155,6 +154,19 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
   transition:opacity .15s ease}
 .portal-foot .pf-a:hover{opacity:.82}
 .portal-foot .pf-a:focus-visible{outline:2px solid var(--green-text);outline-offset:2px}
+/* Értesítések kártya (2026-11-07) — a bérlő itt választja ki az e-mail emlékeztetők nyelvét. Apple-szabályok:
+   kétállású (szegmentált) választó, azonnali mentés és visszajelzés, telefonon 44 pt-os gombok, témaváltozó-színek. */
+.ert-leir{font-size:13px;color:var(--text-sec);margin:-6px 0 12px;line-height:1.5}
+.ert-sor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:14px}
+.ert-c{color:var(--text-sec)}
+.ert-v{word-break:break-all;text-align:right;font-weight:500}
+.seg{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--border);border-radius:10px;background:var(--surface);flex-shrink:0}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--text-sec);font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,transform .1s ease-out}
+.seg button[aria-checked="true"]{background:var(--card);color:var(--green-text);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg button:active{transform:scale(.97)}
+.seg button:focus-visible{outline:2px solid var(--green-text);outline-offset:1px}
+.ert-lab{font-size:12px;color:var(--text-ter);margin-top:10px;line-height:1.5}
+@media(max-width:520px){.seg button{min-height:44px}}
 </style>
 </head>
 <body>
@@ -339,6 +351,18 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
       </div>
     </div>
 
+    <!-- ─── ÉRTESÍTÉSEK (2026-11-07) ───
+         A bérlő itt választja ki, milyen nyelven kapja az e-mail emlékeztetőket (bérleti díj, mérőóra-diktálás).
+         A választás azonnal a szerverre megy (POST /berlo/nyelv); a bérbeadó a bérlő adatlapján látja. -->
+    <div class="card" id="ert-card" style="display:none">
+      <div class="card-lbl" data-t="Értesítések">Értesítések</div>
+      <div class="ert-leir" data-t="E-mailben emlékeztetünk a bérleti díj határidejére és a mérőóra-diktálásra.">E-mailben emlékeztetünk a bérleti díj határidejére és a mérőóra-diktálásra.</div>
+      <div class="ert-sor"><span class="ert-c" data-t="E-mail cím">E-mail cím</span><span class="ert-v" id="ert-email"></span></div>
+      <div class="ert-sor"><span class="ert-c" id="ert-nyelv-lbl" data-t="Értesítések nyelve">Értesítések nyelve</span>
+        <span class="seg" role="radiogroup" aria-labelledby="ert-nyelv-lbl"><button type="button" role="radio" data-ny="hu" aria-checked="true" onclick="setErtNyelv('hu')">Magyar</button><button type="button" role="radio" data-ny="en" aria-checked="false" onclick="setErtNyelv('en')">English</button></span></div>
+      <div class="ert-lab" data-t="Az e-mail címet a bérbeadód tudja módosítani.">Az e-mail címet a bérbeadód tudja módosítani.</div>
+    </div>
+
     <!-- ─── AJÁNLÓ A BÉRLŐNEK ───
          A mai bérlő a holnapi bérbeadó. A linken UTM-paraméterek vannak, hogy
          mérhető legyen, hány regisztráció jön innen.
@@ -391,6 +415,16 @@ let _allMsgs = [];
 
 // ═══════════════════ I18N — nyelvváltó ═══════════════════
 const DICT_EN = {
+  // Értesítések kártya (2026-11-07)
+  'Értesítések': 'Notifications',
+  'E-mailben emlékeztetünk a bérleti díj határidejére és a mérőóra-diktálásra.': 'We remind you by email about your rent due date and meter readings.',
+  'E-mail cím': 'Email address',
+  'Értesítések nyelve': 'Notification language',
+  'Az e-mail címet a bérbeadód tudja módosítani.': 'Your landlord can change the email address.',
+  'nincs megadva — szólj a bérbeadódnak': 'not set — ask your landlord',
+  'Mentve — az értesítéseket angolul kapod.': 'Saved — you’ll get notifications in English.',
+  'Mentve — az értesítéseket magyarul kapod.': 'Saved — you’ll get notifications in Hungarian.',
+  'Nem sikerült menteni. Ellenőrizd az internetkapcsolatot, és próbáld újra.': 'Couldn’t save. Check your internet connection and try again.',
   // Statikus
   'Bérlői portál': 'Tenant Portal',
   'Üdvözlünk a kezeld.hu rendszerben': 'Welcome to kezeld.hu',
@@ -576,6 +610,32 @@ function toggleLang(){
   _lang = (_lang === 'hu') ? 'en' : 'hu';
   try{ localStorage.setItem('kezeld_berlo_lang', _lang); }catch(_){}
   applyLang();
+}
+
+// ── Értesítések kártya (2026-11-07) ──
+let _ertNyelv='hu';
+function _ertSeg(){ document.querySelectorAll('#ert-card .seg button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.ny===_ertNyelv))); }
+function renderErt(ert){
+  const c=document.getElementById('ert-card'); if(!c||!ert) return;
+  if(ert.ki){ c.style.display='none'; return; }   // a bérbeadó kikapcsolta az emlékeztetőket ennél a bérlőnél
+  _ertNyelv=ert.nyelv==='en'?'en':'hu';
+  const em=document.getElementById('ert-email');
+  em.removeAttribute('data-t');
+  em.textContent=ert.email||t('nincs megadva — szólj a bérbeadódnak');
+  _ertSeg(); c.style.display='block';
+}
+async function setErtNyelv(ny){
+  if(ny===_ertNyelv) return;
+  const elozo=_ertNyelv; _ertNyelv=ny; _ertSeg();
+  try{
+    const r=await fetch(BACKEND+'/berlo/nyelv',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:TOKEN,nyelv:ny})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok) throw new Error(j.error||'');
+    showToast(ny==='en'?t('Mentve — az értesítéseket angolul kapod.'):t('Mentve — az értesítéseket magyarul kapod.'),'success');
+  }catch(e){
+    _ertNyelv=elozo; _ertSeg();
+    showToast(t('Nem sikerült menteni. Ellenőrizd az internetkapcsolatot, és próbáld újra.'),'error');
+  }
 }
 
 function escapeHtml(s){
@@ -963,6 +1023,9 @@ async function init(){
     const data = await r.json();
     _berlo = data.berlo;
     _ingatlan = data.ingatlan;
+    // Ha a bérlő még sosem váltott nyelvet ezen a gépen, a portál a beállított értesítési nyelven nyílik
+    try{ if(!localStorage.getItem('kezeld_berlo_lang') && data.berlo && data.berlo.portal_language==='en' && _lang!=='en'){ _lang='en'; applyLang(); } }catch(_){}
+    renderErt(data.ertesites);
     // A header címet és aláírást data-t mentes módon kezeljük (név dinamikus),
     // ezért nem szabad data-t attribútummal felülírni
     const hdrTitle = document.getElementById('hdr-title');
@@ -998,6 +1061,9 @@ async function init(){
     loadFizetnivalo();
     // Az Üzeneteket háttérben betöltjük, hogy a fülre váltáskor azonnal kész legyen
     loadUzenetek();
+    // Levélből érkezve (?tab=meroora) egyből a megfelelő fül nyílik meg
+    { const _ful = params.get('tab');
+      if(_ful && ['fizetnivalo','uzenetek','meroora','hiba','dokumentumok'].includes(_ful) && document.getElementById('content-'+_ful)) switchTab(_ful); }
   }catch(e){
     document.getElementById('err-state').style.display = 'block';
     document.getElementById('err-msg').textContent = e.message;
