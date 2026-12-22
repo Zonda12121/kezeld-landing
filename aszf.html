@@ -81,16 +81,21 @@ footer a{color:var(--purple)}
       </ul>
     </li>
     <li>Automatikus e-mail értesítések mindkét fél részére (bérlő befizetés, új üzenet, mérőóra-beküldés, esedékes számla, stb.)</li>
-    <li>Negyedéves és éves pénzügyi riportok</li>
+    <li>Negyedéves és éves pénzügyi riportok, tulajdonosi elszámolás letöltése (PDF, Excel)</li>
+    <li>Közüzemi számlák PDF-ből történő beolvasása, mérőóra-diktálási lista</li>
+    <li>Átadás-átvételi jegyzőkönyvek készítése</li>
+    <li>Csapattagok meghívása szerepkörökkel (4. pont), kétfaktoros belépés</li>
   </ul>
-  <p>A Szolgáltatás <strong>per-ingatlan árazási modellben</strong> érhető el: a Felhasználó annyit fizet, amennyi ingatlant kezel a rendszerben. Nincsenek csomagok és ingatlan-korlátok — minden funkció minden Felhasználó számára elérhető.</p>
+  <p>A díj a Felhasználó által választott <strong>ingatlanhelyek (slotok) számától</strong> függ: egy slot egy ingatlan kezelését teszi lehetővé. A Felhasználó legalább annyi slotot fizet, ahány ingatlant kezel, és a slotszámot bármikor módosíthatja (6. és 8. pont). Nincsenek csomagok: minden funkció minden Felhasználó számára elérhető.</p>
 
   <h2>4. Regisztráció és fiók</h2>
   <p>A Szolgáltatás igénybevételéhez regisztráció szükséges. A Felhasználó köteles valós és pontos adatokat megadni, valamint a fiókja biztonságáért (jelszó kezelése) felelős. A kezeld.hu nem felelős a jogosulatlan hozzáférésből eredő károkért, ha azok a Felhasználó mulasztásából erednek.</p>
   <p>Egy e-mail-cím csak egy fiókhoz használható.</p>
+  <p>A Felhasználó csapattagokat hívhat meg a fiókjába kezelő vagy megtekintő szerepkörrel. A kezelő hozzáférése az összes vagy csak a kijelölt ingatlanokra szólhat. A csapattagok a Felhasználó előfizetésén belül dolgoznak, külön díjat nem fizetnek. A hozzáférésükért és az általuk végzett műveletekért a Felhasználó felel, az általuk rögzített adatok pedig a Felhasználó adatai közé tartoznak.</p>
+  <p>Ha a hozzáférés lejárt, a Felhasználó fiókonként egyszer 24 órás rendezési időt kérhet: ezalatt rendezheti és kimentheti az adatait, illetve előfizethet.</p>
 
   <h2>5. Ingyenes próbaidőszak</h2>
-  <p>Új regisztrációkor 14 naptári napos ingyenes próbaidőszakot biztosítunk, amely alatt a Szolgáltatás összes funkciója elérhető, <strong>korlátlan számú ingatlan</strong> kezelésével. A próbaidőszak alatt a Felhasználó bármikor előfizethet — ekkor a fizetés azonnal érvényesül.</p>
+  <p>Új regisztrációkor 14 naptári napos ingyenes próbaidőszakot biztosítunk, amely alatt a Szolgáltatás összes funkciója elérhető, <strong>korlátlan számú ingatlan</strong> kezelésével. A próbaidőszak alatt a Felhasználó bármikor előfizethet. Ekkor a fizetős időszak azonnal elindul, a próbaidőszak hátralévő napjai pedig megszűnnek, nem adódnak hozzá az előfizetéshez.</p>
   <p>A próbaidőszak végén a Szolgáltatás csak akkor folytatódik, ha a Felhasználó előfizet. Ha a próbaidőszak lejár előfizetés nélkül, a fiók zárolásra kerül, a bérlői portál és a hibabejelentő linkek nem érhetők el, az adatok pedig a próbaidőszak végétől számított 90 napig megőrzésre kerülnek, ezt követően véglegesen törlésre kerülnek (részletek: 11. pont). Ha a Felhasználó ezalatt előfizet, a fiók és a linkek változatlan adatokkal újra elérhetővé válnak.</p>
 
   <h2>6. Előfizetési díjak és fizetés</h2>
@@ -103,6 +108,7 @@ footer a{color:var(--purple)}
   <p>Új ingatlan hozzáadásakor a Stripe fizetési szolgáltató automatikusan arányos terhelést hajt végre a jelenlegi számlázási periódus hátralévő idejére. Ingatlan törlése önmagában nem csökkenti a díjat. A slot-szám csökkentése a Fiók beállítások → Előfizetés menüpontban kérhető, és a következő számlázási időszak elején lép életbe; a folyamatban lévő időszakra visszatérítés vagy jóváírás nem jár.</p>
   <p>A számlázási ciklus (havi ↔ éves) bármikor váltható; a változás a következő számlázási periódus elején lép életbe, ekkor a teljes új periódus díja kerül levonásra.</p>
   <p>A fizetés a Stripe fizetési szolgáltatón keresztül történik. Kártyaadatait a Felhasználó közvetlenül a Stripe oldalán adja meg — ezekhez a kezeld.hu nem fér hozzá.</p>
+  <p>Kedvezményes kuponkód csak havi előfizetésnél, a fizetési oldalon adható meg. A kedvezmény mértékét és idejét a kupon tartalmazza.</p>
   <p>Az előfizetés <strong>automatikusan megújul</strong> a választott számlázási időszak lejártakor, kivéve, ha a Felhasználó előzetesen lemondja.</p>
   <p>Sikertelen terhelés esetén a Stripe automatikusan újrapróbálkozik, erről a Felhasználó e-mailt kap. Ha a fizetés véglegesen sikertelen, a Szolgáltatás hozzáférése szünetel, az adatok azonban a 11. pont szerint megmaradnak, és a díj rendezésével vagy újbóli előfizetéssel a hozzáférés visszaáll.</p>
   <p>A számlát elektronikusan, e-mailben küldjük el a fiókban megadott e-mail-címre.</p>
@@ -162,7 +168,7 @@ footer a{color:var(--purple)}
 
   <h2>10. A Szolgáltatás rendelkezésre állása</h2>
   <p>A kezeld.hu törekszik a folyamatos elérhetőségre (célszint: 99,5% havonta), de nem vállal felelősséget a tervezett karbantartásokból, harmadik fél szolgáltatóinak (Supabase, Railway, Cloudflare, Stripe) leállásából eredő szünetekért.</p>
-  <p>Tervezett karbantartásokról a Felhasználókat legalább 24 órával előre értesítjük e-mailben.</p>
+  <p>Tervezett karbantartásokról a Felhasználókat lehetőség szerint előre értesítjük e-mailben vagy az alkalmazásban.</p>
 
   <h2>11. Felhasználói adatok és tartalom</h2>
   <p>A Felhasználó által a rendszerbe feltöltött adatok (ingatlanok, bérlők, díjak, dokumentumok, szerződéssablonok, fotók, bizonylatok, üzenetek, mérőóra leolvasások) a Felhasználó tulajdonát képezik. A kezeld.hu ezeket nem használja fel saját célokra, harmadik félnek nem adja át (az adatfeldolgozók kivételével — lásd Adatkezelési Tájékoztató).</p>
