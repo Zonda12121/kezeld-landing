@@ -99,11 +99,12 @@ footer a{color:var(--purple)}
     <li><strong>Havi előfizetés:</strong> 1190 Ft / ingatlan / hónap</li>
     <li><strong>Éves előfizetés:</strong> 13 090 Ft / ingatlan / év (12 hónap 11 havi áron, kb. 8% kedvezmény)</li>
   </ul>
-  <p>A számlázott összeg a Felhasználó által a Szolgáltatásban rögzített aktuális ingatlanok száma alapján kerül kiszámításra. Az előfizetésnek minimum 1 ingatlanra kell vonatkoznia.</p>
+  <p>A számlázott összeg a Felhasználó által választott slot-szám (előfizetett ingatlanhelyek száma) alapján kerül kiszámításra. A slot-szám nem lehet kevesebb, mint a Szolgáltatásban rögzített ingatlanok száma, és legalább 1.</p>
   <p>Új ingatlan hozzáadásakor a Stripe fizetési szolgáltató automatikusan arányos terhelést hajt végre a jelenlegi számlázási periódus hátralévő idejére. Ingatlan törlése önmagában nem csökkenti a díjat. A slot-szám csökkentése a Fiók beállítások → Előfizetés menüpontban kérhető, és a következő számlázási időszak elején lép életbe; a folyamatban lévő időszakra visszatérítés vagy jóváírás nem jár.</p>
   <p>A számlázási ciklus (havi ↔ éves) bármikor váltható; a változás a következő számlázási periódus elején lép életbe, ekkor a teljes új periódus díja kerül levonásra.</p>
   <p>A fizetés a Stripe fizetési szolgáltatón keresztül történik. Kártyaadatait a Felhasználó közvetlenül a Stripe oldalán adja meg — ezekhez a kezeld.hu nem fér hozzá.</p>
   <p>Az előfizetés <strong>automatikusan megújul</strong> a választott számlázási időszak lejártakor, kivéve, ha a Felhasználó előzetesen lemondja.</p>
+  <p>Sikertelen terhelés esetén a Stripe automatikusan újrapróbálkozik, erről a Felhasználó e-mailt kap. Ha a fizetés véglegesen sikertelen, a Szolgáltatás hozzáférése szünetel, az adatok azonban a 11. pont szerint megmaradnak, és a díj rendezésével vagy újbóli előfizetéssel a hozzáférés visszaáll.</p>
   <p>A számlát elektronikusan, e-mailben küldjük el a fiókban megadott e-mail-címre.</p>
 
   <h2>7. Lemondás és visszatérítés</h2>
@@ -151,7 +152,8 @@ footer a{color:var(--purple)}
   <p><strong>Havi ↔ éves intervallum-váltás</strong>:</p>
   <ul>
     <li>A váltás a jelenlegi számlázási periódus lejártakor lép életbe — addig a régi intervallum szerinti díjat fizeti.</li>
-    <li>Az új periódus elején az új intervallum teljes díja (havi vagy éves) kerül levonásra a Felhasználó által rögzített ingatlanok számával beszorozva.</li>
+    <li>Az új periódus elején az új intervallum teljes díja (havi vagy éves) kerül levonásra, a slot-számmal beszorozva.</li>
+    <li>A függő váltás a lejárat előtt visszavonható. Ha a Felhasználó függő váltás vagy slot-csökkentés mellett mondja le az előfizetést, a függő módosítás törlődik.</li>
   </ul>
 
   <h2>9. Automatikus havi tételgenerálás</h2>
