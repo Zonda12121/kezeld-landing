@@ -89,6 +89,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .lang-toggle{position:absolute;top:14px;right:14px;display:flex;background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;font-size:11.5px;font-weight:600}
 .lang-toggle button{padding:5px 10px;border:none;background:transparent;cursor:pointer;color:var(--text-sec);font-family:inherit;font-size:11.5px;font-weight:600}
 .lang-toggle button.active{background:var(--purple);color:#fff}
+/* Billentyűzetes használat: a gombként működő elemek fókusza látszódjon */
+.pbtn:focus-visible,.photo-slot:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -135,12 +137,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="card-lbl" data-t="Az adataid">Az adataid</div>
           <div class="frow">
             <div class="fgrp" id="fg-nev">
-              <label><span data-t="Teljes neved">Teljes neved</span> <span class="req">*</span></label>
+              <label for="b-nev"><span data-t="Teljes neved">Teljes neved</span> <span class="req">*</span></label>
               <input id="b-nev" placeholder="Kovács Péter" autocomplete="name" data-ph="Kovács Péter">
               <span class="err-msg" id="err-nev" data-t="Add meg a nevedet.">Add meg a nevedet.</span>
             </div>
             <div class="fgrp">
-              <label data-t="Telefonszám">Telefonszám</label>
+              <label for="b-tel" data-t="Telefonszám">Telefonszám</label>
               <input id="b-tel" placeholder="+36 30 000 0000" type="tel" autocomplete="tel">
             </div>
           </div>
@@ -153,7 +155,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         <div class="card">
           <div class="card-lbl" data-t="A hiba részletei">A hiba részletei</div>
           <div class="fgrp" id="fg-kat">
-            <label><span data-t="Kategória">Kategória</span> <span class="req">*</span></label>
+            <label for="h-kat"><span data-t="Kategória">Kategória</span> <span class="req">*</span></label>
             <select id="h-kat">
               <option value="" data-t="— Válassz kategóriát —">— Válassz kategóriát —</option>
               <option data-t="Vízvezeték / csőtörés">Vízvezeték / csőtörés</option>
@@ -169,17 +171,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
             <span class="err-msg" id="err-kat" data-t="Válassz kategóriát.">Válassz kategóriát.</span>
           </div>
           <div class="fgrp" id="fg-lei">
-            <label><span data-t="Leírás">Leírás</span> <span class="req">*</span></label>
+            <label for="h-lei"><span data-t="Leírás">Leírás</span> <span class="req">*</span></label>
             <textarea id="h-lei" placeholder="Írd le részletesen a problémát — mikor vetted észre, mennyire súlyos, pontosan mi történt..." data-ph="Írd le részletesen a problémát — mikor vetted észre, mennyire súlyos, pontosan mi történt..." oninput="updateCC(this)" maxlength="500"></textarea>
             <div class="char-count" id="cc">0 / 500</div>
             <span class="err-msg" id="err-lei" data-t="Add meg a hiba leírását (min. 10 karakter).">Add meg a hiba leírását (min. 10 karakter).</span>
           </div>
           <div class="fgrp" id="fg-pri">
-            <label><span data-t="Súlyosság">Súlyosság</span> <span class="req">*</span></label>
-            <div class="prior-grid">
-              <div class="pbtn" id="p-low" onclick="setPri('low')"><span class="dot" style="background:#378ADD"></span><span data-t="Nem sürgős">Nem sürgős</span></div>
-              <div class="pbtn" id="p-medium" onclick="setPri('medium')"><span class="dot" style="background:#EF9F27"></span><span data-t="Közepes">Közepes</span></div>
-              <div class="pbtn" id="p-urgent" onclick="setPri('urgent')"><span class="dot" style="background:#E24B4A"></span><span data-t="Sürgős">Sürgős</span></div>
+            <label id="lbl-pri"><span data-t="Súlyosság">Súlyosság</span> <span class="req">*</span></label>
+            <div class="prior-grid" role="group" aria-labelledby="lbl-pri">
+              <div class="pbtn" id="p-low" role="button" tabindex="0" aria-pressed="false" onclick="setPri('low')"><span class="dot" style="background:#378ADD"></span><span data-t="Nem sürgős">Nem sürgős</span></div>
+              <div class="pbtn" id="p-medium" role="button" tabindex="0" aria-pressed="false" onclick="setPri('medium')"><span class="dot" style="background:#EF9F27"></span><span data-t="Közepes">Közepes</span></div>
+              <div class="pbtn" id="p-urgent" role="button" tabindex="0" aria-pressed="false" onclick="setPri('urgent')"><span class="dot" style="background:#E24B4A"></span><span data-t="Sürgős">Sürgős</span></div>
             </div>
             <div class="hint" data-t="Sürgős = azonnali veszély (pl. gázszivárgás, vízkár)">Sürgős = azonnali veszély (pl. gázszivárgás, vízkár)</div>
             <span class="err-msg" id="err-pri" data-t="Jelöld meg a súlyosságot.">Jelöld meg a súlyosságot.</span>
@@ -189,9 +191,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
           <div class="card-lbl" data-t="Fotók (opcionális)">Fotók (opcionális)</div>
           <p style="font-size:12.5px;color:var(--text-sec);margin-bottom:10px" data-t="Csatolj legfeljebb 3 fotót a hibáról. Ez segíti a gyorsabb megoldást.">Csatolj legfeljebb 3 fotót a hibáról. Ez segíti a gyorsabb megoldást.</p>
           <div class="photo-grid">
-            <div class="photo-slot" id="slot-0" onclick="triggerPhoto(0)"><span class="add-icon">📷</span></div>
-            <div class="photo-slot" id="slot-1" onclick="triggerPhoto(1)"><span class="add-icon">📷</span></div>
-            <div class="photo-slot" id="slot-2" onclick="triggerPhoto(2)"><span class="add-icon">📷</span></div>
+            <div class="photo-slot" id="slot-0" role="button" tabindex="0" data-al="Fotó hozzáadása" aria-label="Fotó hozzáadása" onclick="triggerPhoto(0)"><span class="add-icon">📷</span></div>
+            <div class="photo-slot" id="slot-1" role="button" tabindex="0" data-al="Fotó hozzáadása" aria-label="Fotó hozzáadása" onclick="triggerPhoto(1)"><span class="add-icon">📷</span></div>
+            <div class="photo-slot" id="slot-2" role="button" tabindex="0" data-al="Fotó hozzáadása" aria-label="Fotó hozzáadása" onclick="triggerPhoto(2)"><span class="add-icon">📷</span></div>
           </div>
           <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhoto(this)">
         </div>
@@ -233,7 +235,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
     </div>
   </div>
 
-  <div class="footer">LakásKezelő · kezeld.hu</div>
+  <div class="footer">kezeld.hu</div>
   <!-- ADATVÉDELMI TÁJÉKOZTATÁS: itt bárki (regisztráció nélkül) adatot ad meg —
        leírást és fotókat. Látnia kell, ki kezeli azokat. A szerepek: az adatkezelő
        az ingatlan TULAJDONOSA, a kezeld.hu az ő megbízásából tárolja (adatfeldolgozó).
@@ -264,6 +266,9 @@ const T_EN = {
   'Hiányzó azonosító a linkből. Kérj új linket a bérbeadódtól.': 'Missing identifier in link. Request a new link from your landlord.',
   'Nem sikerült betölteni. Ellenőrizd az internetkapcsolatodat, majd töltsd újra az oldalt.': "Couldn't load. Check your internet connection and reload the page.",
   'Hibabejelentés': 'Issue Report',
+  'Fotó hozzáadása': 'Add photo',
+  'Fotó törlése': 'Remove photo',
+  'Csatolt fotó': 'Attached photo',
   'Töltsd ki az alábbi űrlapot és az ingatlankezelő hamarosan felveszi veled a kapcsolatot.': 'Fill in the form below and the property manager will contact you soon.',
   'Az adataid': 'Your details',
   'Teljes neved': 'Your full name',
@@ -330,6 +335,7 @@ function applyLang() {
     const orig = el.dataset.ph;
     el.placeholder = t(orig);
   });
+  document.querySelectorAll('[data-al]').forEach(el => el.setAttribute('aria-label', t(el.dataset.al)));
   document.getElementById('lang-hu').classList.toggle('active', _lang === 'hu');
   document.getElementById('lang-en').classList.toggle('active', _lang === 'en');
 }
@@ -399,7 +405,7 @@ function goStep3() {
   const sumPhotos = document.getElementById('sum-photos');
   const photoPrev = document.getElementById('photo-preview-sum');
   if (photosWithData.length) {
-    sumPhotos.innerHTML = photosWithData.map(p => `<img src="${p.preview}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">`).join('');
+    sumPhotos.innerHTML = photosWithData.map(p => `<img src="${p.preview}" alt="${t('Csatolt fotó')}" style="width:56px;height:56px;object-fit:cover;border-radius:6px;border:1px solid var(--border)">`).join('');
     photoPrev.style.display = 'block';
   } else {
     photoPrev.style.display = 'none';
@@ -409,7 +415,7 @@ function goStep3() {
 
 function setPri(p) {
   selectedPri = p;
-  ['low','medium','urgent'].forEach(x => document.getElementById('p-'+x).className = 'pbtn' + (x===p ? ' sel-'+x : ''));
+  ['low','medium','urgent'].forEach(x => { const b = document.getElementById('p-'+x); b.className = 'pbtn' + (x===p ? ' sel-'+x : ''); b.setAttribute('aria-pressed', x===p ? 'true' : 'false'); });
   showErr('err-pri', false);
 }
 
@@ -481,7 +487,7 @@ async function handlePhoto(input) {
 function renderSlot(i) {
   const slot = document.getElementById('slot-'+i);
   if (photos[i]) {
-    slot.innerHTML = `<img src="${photos[i].preview}"><button class="rm-btn" onclick="removePhoto(event,${i})">✕</button>`;
+    slot.innerHTML = `<img src="${photos[i].preview}" alt="${t('Csatolt fotó')}"><button class="rm-btn" type="button" aria-label="${t('Fotó törlése')}" onclick="removePhoto(event,${i})">✕</button>`;
   } else {
     slot.innerHTML = '<span class="add-icon">📷</span>';
     slot.onclick = () => triggerPhoto(i);
@@ -583,6 +589,13 @@ function resetForm() {
 }
 
 init();
+// Enter / Szóköz a gombként működő div-eken (súlyosság, fotó-helyek)
+document.addEventListener('keydown', e => {
+  const el = e.target;
+  if ((e.key === 'Enter' || e.key === ' ') && el && el.getAttribute && el.getAttribute('role') === 'button' && el.tagName !== 'BUTTON') {
+    e.preventDefault(); el.click();
+  }
+});
 </script>
 </body>
 </html>

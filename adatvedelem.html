@@ -17,6 +17,7 @@
 }
 body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:var(--purple)}
+.doc-wrap a{text-decoration:underline;text-underline-offset:2px}
 a:hover{text-decoration:underline}
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 24px}
 .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -52,7 +53,7 @@ footer a{color:var(--purple)}
 
 <div class="doc-wrap">
   <h1>Adatkezelési Tájékoztató</h1>
-  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. november 29. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
+  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. december 22. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
 
   <h2>1. Az adatkezelő</h2>
   <p><strong>Megnevezés:</strong> Kepecs Nátán egyéni vállalkozó<br>
@@ -65,7 +66,7 @@ footer a{color:var(--purple)}
 
   <h2>2. Milyen adatokat kezelünk és miért</h2>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Adatkezelési táblázat">
   <table>
     <tr>
       <th>Adatkategória</th>
@@ -97,7 +98,7 @@ footer a{color:var(--purple)}
     </tr>
     <tr>
       <td>Bérlői portál hozzáférési adatok</td>
-      <td>Bérlő egyedi belépési tokenje (portal_token), aktivitási állapot, opcionális WhatsApp opt-in</td>
+      <td>Bérlő egyedi belépési tokenje (portal_token), aktivitási állapot</td>
       <td>Bérlő token-alapú azonosítása a portálon (regisztráció nélkül)</td>
       <td>Szerződés teljesítése, jogos érdek</td>
       <td>Amíg a bérbeadó a bérlőt nyilvántartja; a link legfeljebb 365 napig érvényes, és nem használható, amíg a bérbeadónak nincs érvényes próbaidőszaka vagy előfizetése; legkésőbb a bérbeadó fiókjának törlésével törlődik</td>
@@ -174,7 +175,7 @@ footer a{color:var(--purple)}
     </tr>
     <tr>
       <td>Üzleti megkeresés</td>
-      <td>Ingatlankezelő cégek neve, kapcsolattartó neve, üzleti e-mail címe és telefonszáma</td>
+      <td>Ingatlankezelő cégek neve, kapcsolattartó neve, üzleti e-mail címe és telefonszáma; az, hogy a levélben küldött linket megnyitották-e (cégenkénti azonosítóval, süti nélkül)</td>
       <td>A szolgáltatás bemutatása ingatlankezelő cégeknek</td>
       <td>Jogos érdek (bármikor tiltakozhat, és leiratkozhat)</td>
       <td>Az utolsó kapcsolatfelvételtől számított 1 évig, tiltakozás vagy leiratkozás esetén azonnal töröljük</td>
@@ -199,7 +200,7 @@ footer a{color:var(--purple)}
   <h2>3. Adatfeldolgozók</h2>
   <p>Az alábbi harmadik fél szolgáltatókat vesszük igénybe, akik az adatokat a mi utasításaink szerint kezelik:</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Adatkezelési táblázat">
   <table>
     <tr>
       <th>Szolgáltató</th>

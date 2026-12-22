@@ -86,6 +86,20 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
 .fgrp input:focus,.fgrp select:focus,.fgrp textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(4,120,87,.18)}
 .fgrp textarea{resize:vertical;min-height:96px;line-height:1.6}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* Mérőóránkénti diktálás (2026-12-04): minden, a lakásnál megadott órának saját blokkja */
+.mo-ora{border:1px solid var(--border);border-radius:var(--r-lg);padding:14px 14px 4px;margin-bottom:14px;background:var(--card)}
+.mo-ora-fej{display:flex;align-items:baseline;gap:4px 8px;flex-wrap:wrap;margin-bottom:12px}
+.mo-ora-fej b{font-size:14.5px;font-weight:700;color:var(--text);overflow-wrap:anywhere}
+.mo-ora-fej span{font-size:12px;color:var(--text-ter);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.mo-ora .fgrp label{font-size:12.5px}
+.mo-ora .fgrp,.mo-ora .fgrp:last-child{margin-bottom:12px}
+.mo-elozo{font-size:11.5px;color:var(--text-ter);font-variant-numeric:tabular-nums;min-height:14px}
+.mo-fotob{width:100%;padding:11px;background:var(--surface);border:1px dashed var(--border);border-radius:var(--r-md);color:var(--text-sec);cursor:pointer;font-family:inherit;font-size:13px;margin-bottom:10px}
+.mo-fotok{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:var(--r-md);margin-bottom:10px;font-size:12.5px;color:var(--text-sec);min-width:0}
+.mo-fotok img{width:46px;height:46px;object-fit:cover;border-radius:6px;flex:none}
+.mo-fotok span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mo-fotok button{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:16px;color:var(--text-sec)}
+.mo-bev{font-size:13px;color:var(--text-sec);margin:-4px 0 14px;line-height:1.5}
 @media(max-width:420px){.frow{grid-template-columns:1fr}}
 .btn{padding:12px 22px;border:none;border-radius:var(--r-md);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease,box-shadow .15s ease,transform .1s ease;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;letter-spacing:-.005em}
 .btn-p{background:var(--purple);color:#fff;box-shadow:var(--shadow-purple)}
@@ -231,46 +245,49 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
         <div class="card-lbl" data-t="Havi mérőóra beküldés">Havi mérőóra beküldés</div>
         <div id="mo-info-empty" style="display:none;padding:14px;background:var(--surface);border-radius:var(--r-md);font-size:13px;color:var(--text-sec);text-align:center;margin-bottom:14px" data-t="A bérbeadó még nem adott meg mérőórákat. Kérlek vedd fel velük a kapcsolatot.">A bérbeadó még nem adott meg mérőórákat. Kérlek vedd fel velük a kapcsolatot.</div>
         <div class="fgrp">
-          <label data-t="Hónap *">Hónap *</label>
+          <label for="mo-honap" data-t="Hónap *">Hónap *</label>
           <input type="month" id="mo-honap" required>
         </div>
-        <!-- Dinamikus mérők — a bérbeadó által megadottak alapján -->
+        <!-- Mérőóránként egy blokk (2026-12-04) — a bérbeadó által a lakásnál megadott mérők alapján -->
+        <div class="mo-bev" id="mo-orak-bev" style="display:none"></div>
+        <div id="mo-orak"></div>
+        <!-- Régi, típusonként egy mezős űrlap: csak akkor látszik, ha a mérők nem töltődnek be -->
         <div class="frow" id="mo-aram-row">
           <div class="fgrp" id="mo-aram-nap-wrap" style="display:none">
-            <label data-t="⚡ Áram nappali (kWh)">⚡ Áram nappali (kWh)</label>
+            <label for="mo-villany" data-t="⚡ Áram nappali (kWh)">⚡ Áram nappali (kWh)</label>
             <div id="mo-aram-nap-info" style="font-size:11.5px;color:var(--text-ter);margin-bottom:3px;font-variant-numeric:tabular-nums"></div>
             <input type="number" id="mo-villany" step="0.001" data-t-placeholder="pl. 14523" placeholder="pl. 14523">
           </div>
           <div class="fgrp" id="mo-aram-ej-wrap" style="display:none">
-            <label data-t="🌙 Áram éjjeli (kWh)">🌙 Áram éjjeli (kWh)</label>
+            <label for="mo-villany-ej" data-t="🌙 Áram éjjeli (kWh)">🌙 Áram éjjeli (kWh)</label>
             <div id="mo-aram-ej-info" style="font-size:11.5px;color:var(--text-ter);margin-bottom:3px;font-variant-numeric:tabular-nums"></div>
             <input type="number" id="mo-villany-ej" step="0.001" data-t-placeholder="opcionális" placeholder="opcionális">
           </div>
         </div>
         <div class="frow" id="mo-gas-water-row">
           <div class="fgrp" id="mo-gaz-wrap" style="display:none">
-            <label data-t="🔥 Gáz (m³)">🔥 Gáz (m³)</label>
+            <label for="mo-gaz" data-t="🔥 Gáz (m³)">🔥 Gáz (m³)</label>
             <div id="mo-gaz-info" style="font-size:11.5px;color:var(--text-ter);margin-bottom:3px;font-variant-numeric:tabular-nums"></div>
             <input type="number" id="mo-gaz" step="0.001" data-t-placeholder="pl. 2847" placeholder="pl. 2847">
           </div>
           <div class="fgrp" id="mo-viz-hideg-wrap" style="display:none">
-            <label data-t="💧 Víz hideg (m³)">💧 Víz hideg (m³)</label>
+            <label for="mo-viz" data-t="💧 Víz hideg (m³)">💧 Víz hideg (m³)</label>
             <div id="mo-viz-hideg-info" style="font-size:11.5px;color:var(--text-ter);margin-bottom:3px;font-variant-numeric:tabular-nums"></div>
             <input type="number" id="mo-viz" step="0.001" data-t-placeholder="pl. 312" placeholder="pl. 312">
           </div>
         </div>
         <div class="fgrp" id="mo-viz-meleg-wrap" style="display:none">
-          <label data-t="🔥 Víz meleg (m³)">🔥 Víz meleg (m³)</label>
+          <label for="mo-homennyiseg" data-t="🔥 Víz meleg (m³)">🔥 Víz meleg (m³)</label>
           <div id="mo-viz-meleg-info" style="font-size:11.5px;color:var(--text-ter);margin-bottom:3px;font-variant-numeric:tabular-nums"></div>
           <input type="number" id="mo-homennyiseg" step="0.001" data-t-placeholder="pl. 87.3" placeholder="pl. 87.3">
         </div>
         <div class="fgrp">
-          <label data-t="Megjegyzés (opcionális)">Megjegyzés (opcionális)</label>
+          <label for="mo-megj" data-t="Megjegyzés (opcionális)">Megjegyzés (opcionális)</label>
           <textarea id="mo-megj" rows="2" data-t-placeholder="pl. furcsa hangot ad a villanyóra" placeholder="pl. furcsa hangot ad a villanyóra"></textarea>
         </div>
 
-        <div class="fgrp">
-          <label data-t="Fénykép a mérőóráról (opcionális)">Fénykép a mérőóráról (opcionális)</label>
+        <div class="fgrp" id="mo-foto-grp">
+          <label for="mo-foto-input" data-t="Fénykép a mérőóráról (opcionális)">Fénykép a mérőóráról (opcionális)</label>
           <div id="mo-foto-area">
             <input type="file" id="mo-foto-input" accept="image/*" capture="environment" style="display:none" onchange="handleMeroFotoSelect(this)">
             <button type="button" class="btn-s" style="width:100%;padding:14px;background:var(--card);border:2px dashed var(--border);border-radius:var(--r-md);color:var(--text-sec);cursor:pointer;font-family:inherit;font-size:13px" onclick="document.getElementById('mo-foto-input').click()">
@@ -278,7 +295,7 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
             </button>
           </div>
           <div id="mo-foto-preview" style="display:none;margin-top:8px;position:relative">
-            <img id="mo-foto-img" src="" style="width:100%;max-height:240px;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--border)">
+            <img id="mo-foto-img" src="" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--border)">
             <button type="button" onclick="clearMeroFoto()" style="position:absolute;top:8px;right:8px;background:rgba(0,0,0,0.72);color:#fff;border:none;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:16px">×</button>
             <div id="mo-foto-name" style="font-size:11.5px;color:var(--text-ter);margin-top:6px;text-align:center"></div>
           </div>
@@ -297,11 +314,11 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
       <div class="card">
         <div class="card-lbl" data-t="Új hibabejelentés">Új hibabejelentés</div>
         <div class="fgrp">
-          <label data-t="Mi a hiba? *">Mi a hiba? *</label>
+          <label for="hb-leiras" data-t="Mi a hiba? *">Mi a hiba? *</label>
           <textarea id="hb-leiras" data-t-placeholder="Pl. csöpög a csap a fürdőszobában, már 2 napja..." placeholder="Pl. csöpög a csap a fürdőszobában, már 2 napja..." required></textarea>
         </div>
         <div class="fgrp">
-          <label data-t="Kategória">Kategória</label>
+          <label for="hb-kategoria" data-t="Kategória">Kategória</label>
           <select id="hb-kategoria">
             <option value="" data-t="— Válassz —">— Válassz —</option>
             <option value="vizvezetek" data-t="💧 Vízvezeték">💧 Vízvezeték</option>
@@ -314,8 +331,8 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
           </select>
         </div>
         <div class="fgrp">
-          <label data-t="Sürgősség *">Sürgősség *</label>
-          <div class="priority-grid">
+          <label id="lbl-hb-pri" data-t="Sürgősség *">Sürgősség *</label>
+          <div class="priority-grid" role="group" aria-labelledby="lbl-hb-pri">
             <button type="button" class="pri-btn low" data-pri="low" onclick="setPri('low')">
               <div class="pri-lbl" data-t="Nem sürgős">Nem sürgős</div>
               <div class="pri-sub" data-t="Várhat 1-2 hét">Várhat 1-2 hét</div>
@@ -415,6 +432,7 @@ let _allMsgs = [];
 
 // ═══════════════════ I18N — nyelvváltó ═══════════════════
 const DICT_EN = {
+  "Készpénzben fizetted?": "Paid in cash?", "Igen, készpénzben fizettem": "Yes, I paid in cash", "Igazolás feltöltve": "Proof uploaded", "Beküldöm": "Submit", "Most még nem": "Not now", "Mégse": "Cancel", "A bérbeadód értesítést kap, és ha átvette, jóváhagyja.": "Your landlord gets a notification and approves it once received.", "Beküldöd a befizetést jóváhagyásra a bérbeadódnak?": "Submit the payment to your landlord for approval?",
   // Értesítések kártya (2026-11-07)
   'Értesítések': 'Notifications',
   'E-mailben emlékeztetünk a bérleti díj határidejére és a mérőóra-diktálásra.': 'We remind you by email about your rent due date and meter readings.',
@@ -550,6 +568,22 @@ const DICT_EN = {
   "Csak képet tölthetsz fel.": "You can only upload an image.",
   "Fotó feltöltési hiba": "Photo upload error",
   "Sorszám: ": "Serial number: ",
+  "villanyóra": "electricity meter",
+  "gázóra": "gas meter",
+  "hidegvíz-óra": "cold water meter",
+  "melegvíz-óra": "hot water meter",
+  "Nappali állás": "Day reading",
+  "Állás": "Reading",
+  "Éjszakai állás": "Night reading",
+  "pl.": "e.g.",
+  "gyári szám": "serial number",
+  "előző": "previous",
+  "éj": "night",
+  "Fotó csatolva ✓": "Photo attached ✓",
+  "Fotó törlése": "Remove photo",
+  "Fotó erről az óráról (nem kötelező)": "Photo of this meter (optional)",
+  "A bérbeadód ennél a lakásnál %N% mérőórát adott meg. Mindegyik állását a saját mezőjébe írd, és ha tudsz, mindegyikről készíts fotót.": "Your landlord has set up %N% meters for this flat. Enter each reading in its own field and, if you can, take a photo of each meter.",
+  "Az óraállás csak szám lehet.": "The meter reading can only be a number.",
   "utolsó állás: ": "last reading: ",
   "Hiba a mérők betöltésénél: ": "Error while loading the meters: ",
   'Esedékes:': 'Due:',
@@ -599,6 +633,7 @@ function applyLang(){
   if(btn) btn.textContent = _lang === 'hu' ? '🌐 EN' : '🌐 HU';
   // Dinamikus tartalmak újrarenderelése (ha vannak betöltött adatok)
   if(_allMsgs && _allMsgs.length) renderMsgs();
+  if(typeof _moMerok !== 'undefined' && _moMerok) { try{ _moRajz(); _moElozoIr(); if(_moHist) _moHistRajz(); }catch(_){} }
   // Lista újrarendelelés, ha a tab nyitva
   const fizList = document.getElementById('fiz-list');
   if(fizList && !fizList.querySelector('[data-t]') && _berlo) {
@@ -861,10 +896,58 @@ function fizEndpoint(type){
 }
 // Befizetés-jelölő — opcionálisan a már feltöltött bizonylat URL-lel
 // Készpénzes jelzés — nincs szükség bizonylatra, a bérbeadó hagyja jóvá.
-function markFizetveKeszpenz(type, id){
-  if(!confirm(t('Készpénzben fizetted? A bérbeadód jóváhagyja.'))) return;
+async function markFizetveKeszpenz(type, id){
+  if(!(await _berKerdes({ikon:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+    cim:t('Készpénzben fizetted?'), szoveg:t('A bérbeadód értesítést kap, és ha átvette, jóváhagyja.'),
+    sorok:_berTetelSorok(type,id), igen:t('Igen, készpénzben fizettem')}))) return;
   markFizetve(type, id, null, 'keszpenz');
 }
+// 2026-12-16: a böngésző confirm-ablaka helyett a portál saját lapja (telefonon alulról felcsúszik).
+// Ugyanazt adja vissza, mint a confirm: true = igen, false = mégse.
+function _berKerdes(o){
+  if(!document.getElementById('berk-stilus')){
+    const s=document.createElement('style'); s.id='berk-stilus';
+    s.textContent='.berk-dim{position:fixed;inset:0;z-index:9000;background:rgba(12,18,16,.45);display:flex;align-items:center;justify-content:center;padding:16px;animation:berkBe .2s ease-out;transition:opacity .25s ease}'
+      +'.berk-dim.ki{opacity:0;pointer-events:none}'
+      +'.berk-lap{width:100%;max-width:380px;background:var(--card,#fff);color:var(--text,#18181B);border-radius:22px;padding:26px 20px 18px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:berkFel .36s cubic-bezier(.22,1,.36,1)}'
+      +'@media (max-width:600px){.berk-dim{align-items:flex-end;padding:0}.berk-lap{max-width:none;border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));animation-name:berkFelTel}.berk-lap::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--border,#E4E4E7);margin:0 auto 14px}}'
+      +'@keyframes berkBe{from{opacity:0}}@keyframes berkFel{from{opacity:0;transform:translateY(14px) scale(.97)}}@keyframes berkFelTel{from{transform:translateY(100%)}}'
+      +'.berk-ikon{width:50px;height:50px;border-radius:14px;margin:0 auto 12px;background:linear-gradient(160deg,#10B981,#047857);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(4,120,87,.25)}'
+      +'.berk-ikon svg{width:25px;height:25px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
+      +'.berk-cim{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}.berk-al{font-size:14px;color:var(--text-sec,#52525B);line-height:1.5;margin:0 auto 14px;max-width:300px}'
+      +'.berk-sorok{background:var(--bg,#F4F4F5);border-radius:12px;padding:2px 14px;margin-bottom:12px;text-align:left;font-size:14px}'
+      +'.berk-sor{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border,#E4E4E7)}.berk-sor:last-child{border-bottom:0}'
+      +'.berk-sor span{color:var(--text-sec,#52525B);min-width:0;overflow:hidden;text-overflow:ellipsis}.berk-sor b{font-weight:600;white-space:nowrap}'
+      +'.berk-g{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px;transition:transform .12s}'
+      +'.berk-g:active{transform:scale(.98)}.berk-g.p{background:var(--purple,#047857);color:#fff}.berk-g.t{background:transparent;color:var(--text-sec,#52525B);font-weight:500;padding:9px}'
+      +'@media (prefers-reduced-motion:reduce){.berk-dim,.berk-lap{animation:none!important}}';
+    document.head.appendChild(s);
+  }
+  return new Promise(function(res){
+    const e=escapeHtml, w=document.createElement('div'); w.className='berk-dim';
+    w.innerHTML='<div class="berk-lap" role="dialog" aria-modal="true"><div class="berk-ikon"><svg viewBox="0 0 24 24">'+o.ikon+'</svg></div>'
+      +'<div class="berk-cim">'+e(o.cim)+'</div><div class="berk-al">'+e(o.szoveg)+'</div>'
+      +(o.sorok&&o.sorok.length?'<div class="berk-sorok">'+o.sorok.map(function(r){ return '<div class="berk-sor"><span>'+e(r[0])+'</span><b>'+e(r[1])+'</b></div>'; }).join('')+'</div>':'')
+      +'<button type="button" class="berk-g p">'+e(o.igen)+'</button><button type="button" class="berk-g t">'+e(o.nem||t('Mégse'))+'</button></div>';
+    document.body.appendChild(w);
+    let vege=false;
+    const zar=function(v){ if(vege) return; vege=true; document.removeEventListener('keydown',bill,true); w.classList.add('ki'); setTimeout(function(){ w.remove(); },260); res(v); };
+    const bill=function(ev){ if(ev.key==='Escape'){ ev.preventDefault(); zar(false); } };
+    document.addEventListener('keydown',bill,true);
+    w.addEventListener('click',function(ev){ if(ev.target===w) zar(false); });
+    w.querySelector('.berk-g.p').onclick=function(){ zar(true); };
+    w.querySelector('.berk-g.t').onclick=function(){ zar(false); };
+    setTimeout(function(){ try{ w.querySelector('.berk-g.p').focus({preventScroll:true}); }catch(_){} },60);
+  });
+}
+// A tétel neve és összege a listából (csak olvasás) — a lapon látszik, miről van szó.
+function _berTetelSorok(type,id){
+  const el=document.getElementById('fiz-item-'+type+'-'+id); if(!el) return [];
+  const d=el.querySelectorAll('div[style*="font-size:14.5px"],div[style*="font-size:13px;font-weight:600"]');
+  const nev=d[0]?d[0].textContent.trim():'', osszeg=d[1]?d[1].textContent.trim():'';
+  return nev&&osszeg?[[nev,osszeg]]:[];
+}
+
 async function markFizetve(type, id, bizonylat_url, fizetesi_mod){
   // Átutalásnál KÖTELEZŐ az igazolás; készpénznél nem. A bérbeadó ezután hagyja jóvá.
   if(fizetesi_mod!=='keszpenz' && !bizonylat_url){ showToast(t('Előbb csatolj utalási igazolást.'),'error'); return; }
@@ -963,8 +1046,10 @@ async function onBizonylatSelected(input, type, id){
     const data = await r.json();
     showToast(t('Igazolás feltöltve.'),'success');
     // Feltöltés után beküldjük jóváhagyásra (a bérbeadó hagyja jóvá)
-    setTimeout(() => {
-      if(confirm(t('Igazolás feltöltve. Beküldöd a befizetést jóváhagyásra a bérbeadódnak?'))){
+    setTimeout(async () => {
+      if(await _berKerdes({ikon:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/>',
+          cim:t('Igazolás feltöltve'), szoveg:t('Beküldöd a befizetést jóváhagyásra a bérbeadódnak?'),
+          sorok:_berTetelSorok(type,id), igen:t('Beküldöm'), nem:t('Most még nem')})){
         markFizetve(type, id, data.url, 'atutalas');
       }
     }, 600);
@@ -1056,6 +1141,7 @@ async function init(){
     // Default hónap a mérőóra fülnél: aktuális hónap
     const now = new Date();
     document.getElementById('mo-honap').value = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+    document.getElementById('mo-honap').addEventListener('change', () => { try{ _moElozoIr(); }catch(_){} });
 
     // Alapból a Fizetnivalók fül aktív — ezt töltjük be először
     loadFizetnivalo();
@@ -1178,6 +1264,138 @@ document.getElementById('msg-input').addEventListener('keydown', function(e){
 // Helper-ek a mérőóra fotó kezeléséhez
 let _meroFotoFile = null;
 
+// ── Mérőóránkénti diktálás (2026-12-04) ──
+// A bérlő annyi blokkot lát, ahány mérőórát a bérbeadó a lakásnál megadott. Villanynál a nappali számláló és a hozzá
+// tartozó éjszakai (azonos gyári szám) egy blokk. Minden blokkhoz külön fotó csatolható.
+const MO_TIPUS = {
+  aram_nappali: {ik:'⚡', e:'kWh', nev:'villanyóra'}, aram_ejjeli: {ik:'⚡', e:'kWh', nev:'villanyóra'},
+  gaz: {ik:'🔥', e:'m³', nev:'gázóra'}, viz_hideg: {ik:'💧', e:'m³', nev:'hidegvíz-óra'}, viz_meleg: {ik:'💧', e:'m³', nev:'melegvíz-óra'}
+};
+let _moMerok = null, _moHist = null, _moFotok = {};
+function _moEgysegek(merok){
+  const M = (merok || []).slice().sort((a,b) => String(a.created_at||'').localeCompare(String(b.created_at||'')) || String(a.id).localeCompare(String(b.id), 'en', {numeric:true}));
+  const gy = v => String(v||'').replace(/\s/g,'').toLowerCase();
+  const aram = M.filter(m => m.tipus === 'aram_nappali').map(m => ({nap:m, ej:null})), szabad = [];
+  M.filter(m => m.tipus === 'aram_ejjeli').forEach(e => { const o = gy(e.sorszam) && aram.find(x => !x.ej && gy(x.nap.sorszam) === gy(e.sorszam)); if(o) o.ej = e; else szabad.push(e); });
+  szabad.forEach(e => { const o = aram.find(x => !x.ej); if(o) o.ej = e; else aram.push({nap:e, ej:null}); });
+  const U = aram.concat(['gaz','viz_hideg','viz_meleg'].flatMap(tp => M.filter(m => m.tipus === tp).map(m => ({nap:m, ej:null}))));
+  // Sorszám fajtánként (1. villanyóra, 2. villanyóra), ha egy fajtából több van
+  const db = {}; U.forEach(u => { const k = MO_TIPUS[u.nap.tipus].nev; u.fajta = k; u.n = (db[k] = (db[k]||0) + 1); });
+  U.forEach(u => { u.tobb = db[u.fajta] > 1; });
+  return U;
+}
+function _moOv(sor, id){ const o = sor && sor.orak && id != null ? sor.orak[String(id)] : null; return o && o.a != null && o.a !== '' ? Number(o.a) : null; }
+function _moSzam(v){ if(v == null || !isFinite(Number(v))) return '—'; const [e,f] = String(Number(v)).split('.'); return e.replace(/\B(?=(\d{3})+(?!\d))/g,' ') + (f ? (_lang==='en'?'.':',') + f : ''); }
+function _moCim(u, rovid){
+  const fajta = t(u.fajta), nagy = fajta.charAt(0).toUpperCase() + fajta.slice(1);
+  if(rovid) return u.tobb ? (_lang==='en' ? nagy+' '+u.n : u.n+'. '+fajta) : nagy;
+  return (u.tobb ? (_lang==='en' ? nagy+' '+u.n : u.n+'. '+fajta) : nagy) + (u.nap.megnevezes ? ' · ' + u.nap.megnevezes : '');
+}
+function _moRajz(){
+  const host = document.getElementById('mo-orak'), bev = document.getElementById('mo-orak-bev'), fg = document.getElementById('mo-foto-grp');
+  if(!host) return;
+  // Az újrarajzolás (pl. nyelvváltás) ne vigye el a beírt értékeket
+  const regi = {}; host.querySelectorAll('input[data-mo-id]').forEach(i => { regi[i.dataset.moId] = i.value; });
+  const U = _moMerok && _moMerok.length ? _moEgysegek(_moMerok) : [];
+  if(fg) fg.style.display = U.length ? 'none' : '';
+  if(bev){ bev.style.display = U.length > 1 ? '' : 'none'; bev.textContent = U.length > 1 ? t('A bérbeadód ennél a lakásnál %N% mérőórát adott meg. Mindegyik állását a saját mezőjébe írd, és ha tudsz, mindegyikről készíts fotót.').replace('%N%', U.length) : ''; }
+  host.innerHTML = U.map((u, i) => {
+    const ti = MO_TIPUS[u.nap.tipus], e = ti.e;
+    const mezo = (m, cimke, ph) => `<div class="fgrp"><label for="mo-in-${m.id}">${escapeHtml(cimke)}</label><div class="mo-elozo" data-mo-elozo="${m.id}"></div><input type="number" step="0.001" min="0" inputmode="decimal" id="mo-in-${m.id}" data-mo-id="${m.id}" placeholder="${escapeHtml(ph)}" value="${escapeHtml(regi[m.id] || '')}"></div>`;
+    const egyNev = u.ej ? t('Nappali állás') + ' (' + e + ')' : t('Állás') + ' (' + e + ')';
+    const f = _moFotok[i];
+    const foto = f ? `<div class="mo-fotok"><img src="${f.src}" alt=""><span>${escapeHtml(t('Fotó csatolva ✓') + ' ' + f.file.name)}</span><button type="button" aria-label="${escapeHtml(t('Fotó törlése'))}" onclick="_moFotoTorol(${i})">×</button></div>`
+      : `<button type="button" class="mo-fotob" onclick="document.getElementById('mo-foto-${i}').click()">📷 ${escapeHtml(t('Fotó erről az óráról (nem kötelező)'))}</button>`;
+    return `<div class="mo-ora" data-mo-i="${i}"><div class="mo-ora-fej"><b>${ti.ik} ${escapeHtml(_moCim(u))}</b><span>${u.nap.sorszam ? escapeHtml(t('gyári szám') + ': ' + u.nap.sorszam) : ''}</span></div>
+      <div class="${u.ej ? 'frow' : ''}">${mezo(u.nap, egyNev, t('pl.') + ' 12 345')}${u.ej ? mezo(u.ej, '🌙 ' + t('Éjszakai állás') + ' (' + e + ')', t('pl.') + ' 8 100') : ''}</div>
+      ${foto}<input type="file" id="mo-foto-${i}" accept="image/*" capture="environment" style="display:none" onchange="_moFotoValaszt(${i}, this)"></div>`;
+  }).join('');
+}
+// „előző” állás minden számláló fölött: a bérlő legutóbbi beküldése a választott hónap előttről, különben a bérbeadó által megadott utolsó állás
+function _moElozoIr(){
+  if(!_moMerok) return;
+  const ho = (document.getElementById('mo-honap') || {}).value || '9999-99';
+  const U = _moEgysegek(_moMerok);
+  const regiOszlop = {aram_nappali:'villany', aram_ejjeli:'villany_ej', gaz:'gaz', viz_hideg:'viz', viz_meleg:'homennyiseg'};
+  const elsoId = {}; U.forEach(u => { [u.nap, u.ej].filter(Boolean).forEach(m => { if(elsoId[m.tipus] == null) elsoId[m.tipus] = m.id; }); });
+  U.forEach(u => [u.nap, u.ej].filter(Boolean).forEach(m => {
+    const el = document.querySelector(`[data-mo-elozo="${m.id}"]`); if(!el) return;
+    let v = null, mikor = '';
+    for(const h of (_moHist || [])){
+      if(String(h.honap).slice(0,7) >= ho) continue;
+      const a = (h.orak && typeof h.orak === 'object') ? _moOv(h, m.id) : (elsoId[m.tipus] === m.id ? (h[regiOszlop[m.tipus]] != null ? Number(h[regiOszlop[m.tipus]]) : null) : null);
+      if(a != null){ v = a; mikor = String(h.honap).slice(0,7); break; }
+    }
+    if(v == null && m.utolso_allas != null && m.utolso_allas !== ''){ v = Number(m.utolso_allas); mikor = m.utolso_allas_datum ? String(m.utolso_allas_datum).slice(0,10) : ''; }
+    el.textContent = v != null ? t('előző') + ': ' + _moSzam(v) + (mikor ? ' (' + mikor + ')' : '') : '';
+  }));
+}
+function _moFotoValaszt(i, input){
+  const file = input.files && input.files[0]; input.value = '';
+  if(!file) return;
+  if(file.size > 10 * 1024 * 1024){ showToast(t('A fájl maximum 10 MB lehet.'),'error'); return; }
+  if(!file.type.startsWith('image/')){ showToast(t('Csak képet tölthetsz fel.'),'error'); return; }
+  const reader = new FileReader();
+  reader.onload = e => { _moFotok[i] = {file, src: e.target.result}; _moRajz(); _moElozoIr(); };
+  reader.readAsDataURL(file);
+}
+function _moFotoTorol(i){ delete _moFotok[i]; _moRajz(); _moElozoIr(); }
+async function _moFotoFel(file){
+  const fd = new FormData();
+  fd.append('file', file);
+  fd.append('token', TOKEN);
+  const upRes = await fetch(BACKEND+'/berlo/upload-bizonylat',{ method:'POST', body: fd });
+  if(!upRes.ok){ const j = await upRes.json().catch(()=>({})); throw new Error(j.error || t('Fotó feltöltési hiba')); }
+  const upData = await upRes.json();
+  if(!upData.url) throw new Error(t('Fotó feltöltési hiba'));
+  return upData.url;
+}
+async function _moBekuld(honap){
+  const U = _moEgysegek(_moMerok);
+  const olvas = m => { const el = document.getElementById('mo-in-' + m.id); const v = el ? String(el.value).trim().replace(',', '.') : ''; if(v === '') return null; const n = Number(v); return (isFinite(n) && n >= 0 && n < 1e10) ? n : NaN; };
+  const ertek = U.map(u => ({u, a: olvas(u.nap), e: u.ej ? olvas(u.ej) : null}));
+  const hibas = ertek.find(x => Number.isNaN(x.a) || Number.isNaN(x.e));
+  if(hibas){ showToast(t('Az óraállás csak szám lehet.'),'error'); const el = document.getElementById('mo-in-' + (Number.isNaN(hibas.a) ? hibas.u.nap.id : hibas.u.ej.id)); if(el) el.focus(); return; }
+  if(!ertek.some(x => x.a != null || x.e != null)){ showToast(t('Legalább egy mérőórát adj meg'),'error'); return; }
+  const btn = document.getElementById('mo-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>';
+  try{
+    // A fotók feltöltése óránként (a beküldés csak a saját feltöltött képeidre hivatkozhat)
+    const fotoUrl = {};
+    for(let i = 0; i < U.length; i++){ if(_moFotok[i]) fotoUrl[i] = await _moFotoFel(_moFotok[i].file); }
+    const orak = [];
+    ertek.forEach((x, i) => {
+      if(x.a != null || fotoUrl[i]) orak.push(Object.assign({id: x.u.nap.id, a: x.a}, fotoUrl[i] ? {f: fotoUrl[i]} : {}));
+      if(x.u.ej && x.e != null) orak.push({id: x.u.ej.id, a: x.e});
+    });
+    // A régi mezőkbe fajtánként az ELSŐ óra értéke (a régi nézetek és levelek így is látják)
+    const elso = tp => ertek.find(x => x.u.nap.tipus === tp);
+    const ea = elso('aram_nappali'), eg = elso('gaz'), ev = elso('viz_hideg'), em = elso('viz_meleg');
+    const elsoFoto = Object.keys(fotoUrl).sort((a,b) => a - b).map(k => fotoUrl[k])[0] || null;
+    const payload = {
+      token: TOKEN, honap,
+      villany: ea ? ea.a : null, villany_ej: ea ? ea.e : null,
+      gaz: eg ? eg.a : null, viz: ev ? ev.a : null, homennyiseg: em ? em.a : null,
+      megjegyzes: document.getElementById('mo-megj').value || null,
+      orak
+    };
+    if(elsoFoto){ payload.foto_url = elsoFoto; payload.foto_bucket = 'dokumentumok'; }
+    const r = await fetch(BACKEND+'/berlo/meroora',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error(j.error || t('Beküldési hiba')); }
+    showToast(t('Mérőóra beküldve, köszönjük!'),'success');
+    document.querySelectorAll('#mo-orak input[data-mo-id]').forEach(i => { i.value = ''; });
+    document.getElementById('mo-megj').value = '';
+    _moFotok = {}; _moRajz();
+    loadMerooraHistory();
+  }catch(e){
+    showToast(e.message,'error');
+  }finally{
+    btn.disabled = false;
+    btn.textContent = t('Beküldés');
+  }
+}
+
 function handleMeroFotoSelect(input){
   const file = input.files?.[0];
   if(!file) return;
@@ -1214,6 +1432,7 @@ function clearMeroFoto(){
 async function submitMeroora(){
   const honap = document.getElementById('mo-honap').value;
   if(!honap){ showToast(t('Hónap kötelező'),'error'); return; }
+  if(_moMerok && _moMerok.length) return _moBekuld(honap);
   const payload = {
     token: TOKEN,
     honap: honap,
@@ -1285,24 +1504,13 @@ async function loadIngatlanMerok(){
     }
     const data = await r.json();
     const merok = data.meroorak || [];
-    const map = {};
-    for(const m of merok){ map[m.tipus] = m; }
-    let anyMero = false;
-    for(const c of cfg){
-      const m = map[c.tipus];
-      const wrap = document.getElementById(c.wrapId);
-      const info = document.getElementById(c.infoId);
-      if(m){
-        anyMero = true;
-        wrap.style.display = '';
-        const parts = [];
-        if(m.sorszam) parts.push(t('Sorszám: ')+m.sorszam);
-        if(m.utolso_allas != null) parts.push(t('utolsó állás: ')+m.utolso_allas+(m.utolso_allas_datum?' ('+m.utolso_allas_datum+')':''));
-        info.textContent = parts.join(' · ') || '';
-      } else {
-        wrap.style.display = 'none';
-      }
-    }
+    // Minden mérőóra külön blokkot kap (több villanyóránál is) — a régi, típusonként egy mezős sorok rejtve maradnak
+    for(const c of cfg){ const wrap = document.getElementById(c.wrapId); if(wrap) wrap.style.display = 'none'; }
+    _moMerok = merok.filter(m => MO_TIPUS[m.tipus]);
+    const anyMero = _moMerok.length > 0;
+    _moRajz();
+    _moElozoIr();
+    if(_moHist) _moHistRajz();
     if(empty){
       empty.style.display = anyMero ? 'none' : 'block';
       if(!anyMero) empty.textContent = t('A bérbeadó még nem adott meg mérőórákat. Kérlek vedd fel velük a kapcsolatot.');
@@ -1313,6 +1521,7 @@ async function loadIngatlanMerok(){
     }
   }catch(e){
     console.warn('Mérők betöltése sikertelen:', e);
+    _moMerok = null; _moRajz();
     // Ne hagyjuk hogy a felhasználó ne tudja mi történt
     for(const c of cfg){
       const wrap = document.getElementById(c.wrapId);
@@ -1334,11 +1543,35 @@ async function loadMerooraHistory(){
     if(!r.ok) throw new Error(t('Hiba'));
     const data = await r.json();
     const items = data.meroorak || [];
+    _moHist = items; _moElozoIr();
     if(!items.length){
       el.innerHTML = '<div class="empty">'+t('Még nincs beküldött adat.')+'</div>';
       return;
     }
-    el.innerHTML = items.map(m => {
+    _moHistRajz();
+  }catch(e){
+    el.innerHTML = '<div class="empty">'+t('Betöltési hiba')+'</div>';
+  }
+}
+// A korábbi beküldések listája: óránkénti bontásnál mérőnként (név), különben a régi mezők
+function _moHistRajz(){
+  const el = document.getElementById('meroora-history'); if(!el || !_moHist) return;
+  if(!_moHist.length){ el.innerHTML = '<div class="empty">'+t('Még nincs beküldött adat.')+'</div>'; return; }
+  try{
+    el.innerHTML = _moHist.map(m => {
+      if(m.orak && typeof m.orak === 'object' && _moMerok && _moMerok.length){
+        const parts = [];
+        _moEgysegek(_moMerok).forEach(u => {
+          const a = _moOv(m, u.nap.id), e = u.ej ? _moOv(m, u.ej.id) : null;
+          if(a == null && e == null) return;
+          parts.push(MO_TIPUS[u.nap.tipus].ik + ' ' + (u.nap.megnevezes || _moCim(u, true)) + ' ' + (a != null ? _moSzam(a) : '—') + (e != null ? ' · ' + t('éj') + ' ' + _moSzam(e) : '') + ' ' + MO_TIPUS[u.nap.tipus].e);
+        });
+        if(parts.length) return '<div style="padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;background:var(--card)">' +
+          '<div style="font-size:13px;font-weight:600;margin-bottom:4px">' + escapeHtml(m.honap) + '</div>' +
+          '<div style="font-size:12.5px;color:var(--text-sec)">' + parts.map(escapeHtml).join(' &nbsp;·&nbsp; ') + '</div>' +
+          (m.megjegyzes ? '<div style="font-size:12px;color:var(--text-ter);margin-top:4px;font-style:italic">' + escapeHtml(m.megjegyzes) + '</div>' : '') +
+          '</div>';
+      }
       const parts = [];
       if(m.villany != null) parts.push('⚡ ' + m.villany + ' kWh');
       if(m.villany_ej != null) parts.push('⚡' + (_lang==='en'?'night':'éj') + ' ' + m.villany_ej);
@@ -1399,7 +1632,7 @@ document.getElementById('hb-files').addEventListener('change', async function(e)
 
 function renderHbThumbs(){
   document.getElementById('hb-thumbs').innerHTML = _hbKepek.map((k,i) =>
-    '<div class="thumb"><img src="' + escapeHtml(k.dataUrl || '') + '"' + (k.uploading ? ' style="opacity:.45"' : '') + '><button class="x" onclick="removeHbKep(' + i + ')">×</button></div>'
+    '<div class="thumb"><img src="' + escapeHtml(k.dataUrl || '') + '" alt=""' + (k.uploading ? ' style="opacity:.45"' : '') + '><button class="x" type="button" aria-label="' + escapeHtml(t('Fotó törlése')) + '" onclick="removeHbKep(' + i + ')">×</button></div>'
   ).join('');
 }
 
