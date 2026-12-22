@@ -97,10 +97,10 @@ footer a{color:var(--purple)}
   <p>A Szolgáltatás per-ingatlan árazási modellben működik. Az aktuális díjak forintban (Ft) értendők. A Szolgáltató alanyi adómentes, ezért a díjak ÁFA-t nem tartalmaznak: a feltüntetett ár a teljes fizetendő összeg.</p>
   <ul>
     <li><strong>Havi előfizetés:</strong> 1190 Ft / ingatlan / hónap</li>
-    <li><strong>Éves előfizetés:</strong> 13 090 Ft / ingatlan / év (1 hónap ingyen — kb. 8% kedvezmény)</li>
+    <li><strong>Éves előfizetés:</strong> 13 090 Ft / ingatlan / év (12 hónap 11 havi áron, kb. 8% kedvezmény)</li>
   </ul>
   <p>A számlázott összeg a Felhasználó által a Szolgáltatásban rögzített aktuális ingatlanok száma alapján kerül kiszámításra. Az előfizetésnek minimum 1 ingatlanra kell vonatkoznia.</p>
-  <p>Új ingatlan hozzáadásakor a Stripe fizetési szolgáltató automatikusan arányos terhelést hajt végre a jelenlegi számlázási periódus hátralévő idejére. Ingatlan törlésekor a fennmaradó idő arányos jóváírásként kerül elszámolásra a következő periódusra.</p>
+  <p>Új ingatlan hozzáadásakor a Stripe fizetési szolgáltató automatikusan arányos terhelést hajt végre a jelenlegi számlázási periódus hátralévő idejére. Ingatlan törlése önmagában nem csökkenti a díjat. A slot-szám csökkentése a Fiók beállítások → Előfizetés menüpontban kérhető, és a következő számlázási időszak elején lép életbe; a folyamatban lévő időszakra visszatérítés vagy jóváírás nem jár.</p>
   <p>A számlázási ciklus (havi ↔ éves) bármikor váltható; a változás a következő számlázási periódus elején lép életbe, ekkor a teljes új periódus díja kerül levonásra.</p>
   <p>A fizetés a Stripe fizetési szolgáltatón keresztül történik. Kártyaadatait a Felhasználó közvetlenül a Stripe oldalán adja meg — ezekhez a kezeld.hu nem fér hozzá.</p>
   <p>Az előfizetés <strong>automatikusan megújul</strong> a választott számlázási időszak lejártakor, kivéve, ha a Felhasználó előzetesen lemondja.</p>
@@ -121,8 +121,9 @@ footer a{color:var(--purple)}
   </ul>
 
   <h2>7/A. Elállási jog (fogyasztóknak)</h2>
-  <p>Ha a Felhasználó fogyasztó (a szakmája, önálló foglalkozása vagy üzleti tevékenysége körén kívül eljáró természetes személy), az első fizetős előfizetés megkötésétől számított <strong>14 napon belül</strong> indokolás nélkül elállhat a szerződéstől (45/2014. (II. 26.) Korm. rendelet). Ezt a legegyszerűbben az alkalmazásban, a <strong>Fiók beállítások → Előfizetés → „Elállás a szerződéstől”</strong> gombbal teheti meg; az elállást e-mailben visszaigazoljuk. Elállhat úgy is, hogy egyértelmű nyilatkozatot küld az <a href="mailto:info@kezeld.hu">info@kezeld.hu</a> címre; erre használhatja az alábbi mintát is. Az elállási határidő akkor is megtartottnak minősül, ha a Felhasználó a nyilatkozatát a határidő lejárta előtt elküldi.</p>
+  <p>Ha a Felhasználó fogyasztó (a szakmája, önálló foglalkozása vagy üzleti tevékenysége körén kívül eljáró természetes személy), az előfizetés megkötésétől számított <strong>14 napon belül</strong> indokolás nélkül elállhat a szerződéstől (45/2014. (II. 26.) Korm. rendelet). Ezt a legegyszerűbben az alkalmazásban, a <strong>Fiók beállítások → Előfizetés → „Elállás a szerződéstől”</strong> gombbal teheti meg; az elállást e-mailben visszaigazoljuk. Elállhat úgy is, hogy egyértelmű nyilatkozatot küld az <a href="mailto:info@kezeld.hu">info@kezeld.hu</a> címre; erre használhatja az alábbi mintát is. Az elállási határidő akkor is megtartottnak minősül, ha a Felhasználó a nyilatkozatát a határidő lejárta előtt elküldi.</p>
   <p>Ha a Felhasználó a fizetés előtt (a jelölőnégyzet bepipálásával) kifejezetten kérte, hogy az előfizetés az elállási határidő lejárta előtt azonnal induljon, elállás esetén a már igénybe vett időszakra arányos díjat fizet. A fennmaradó összeget a nyilatkozat beérkezésétől számított 14 napon belül, ugyanazzal a fizetési móddal visszatérítjük; ezért külön díjat nem számítunk fel.</p>
+  <p>A 14 napos határidő az első előfizetéskor indul, illetve akkor, ha a korábbi előfizetés már megszűnt (a lemondás után lejárt, vagy elállással megszűnt), és a Felhasználó újra előfizet. Nem indul új határidő az előfizetés automatikus megújulásakor, az ingatlan- (slot-) szám módosításakor, a havi és éves számlázás közti váltáskor, illetve a lemondás visszavonásakor, mert ezek a meglévő szerződés folytatásai vagy módosításai.</p>
   <p>Az ingyenes próbaidőszak alatt nincs fizetés, ezért ott elállásra sincs szükség: a próba bármikor, költség nélkül abbahagyható.</p>
   <p><strong>Elállási nyilatkozat-minta</strong> (csak akkor töltse ki és küldje vissza, ha el kíván állni a szerződéstől):</p>
   <p style="padding:12px 16px;border-left:3px solid var(--border);background:var(--card)">Címzett: Kepecs Nátán egyéni vállalkozó (kezeld.hu), 1074 Budapest, Dohány utca 22–24. 1. em. 4., info@kezeld.hu<br>
@@ -141,10 +142,11 @@ footer a{color:var(--purple)}
     <li>Az arányos összeg automatikusan levonásra kerül a Felhasználó fizetési módjáról.</li>
     <li>Az új ingatlan azonnal elérhetővé válik.</li>
   </ul>
-  <p><strong>Ingatlan törlése</strong>:</p>
+  <p><strong>Ingatlan törlése, slot-szám csökkentése</strong>:</p>
   <ul>
-    <li>A Stripe arányosan kiszámolja a fennmaradó időre eső, már kifizetett díj értékét.</li>
-    <li>Az összeg jóváírásként kerül elszámolásra, és a következő számlából automatikusan levonásra.</li>
+    <li>Ingatlan törlése önmagában nem csökkenti a díjat; a slot-szám csökkentését a Fiók beállítások → Előfizetés menüpontban kell kérni.</li>
+    <li>A csökkentés a következő számlázási időszak elején lép életbe; a folyamatban lévő időszakra visszatérítés vagy jóváírás nem jár.</li>
+    <li>A slot-szám legfeljebb annyira csökkenthető, ahány ingatlan a fiókban van.</li>
   </ul>
   <p><strong>Havi ↔ éves intervallum-váltás</strong>:</p>
   <ul>
