@@ -36,6 +36,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th{background:var(--purple-light);color:var(--purple-dark);font-weight:600;text-align:left;padding:10px 14px;border:1px solid var(--border)}
 td{padding:10px 14px;border:1px solid var(--border);vertical-align:top}
 tr:nth-child(even) td{background:#faf9f7}
+.info-box{background:var(--purple-light);border-left:4px solid var(--purple);border-radius:8px;padding:16px 20px;margin-bottom:20px;font-size:14px;color:var(--purple-dark)}
 footer{text-align:center;padding:40px 24px;font-size:13px;color:var(--text-sec);border-top:1px solid var(--border);margin-top:60px}
 footer a{color:var(--purple)}
 </style>
@@ -53,7 +54,11 @@ footer a{color:var(--purple)}
 
 <div class="doc-wrap">
   <h1>Adatkezelési Tájékoztató</h1>
-  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. december 22. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
+  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. december 26. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
+
+  <div class="info-box">
+    <strong>Változás 2027. január 12-től.</strong> A 2. pont „Felhasználói tartalom” sora kiegészül az átadás-átvételi jegyzőkönyvek adataival (a felek, a képviselők és a tanúk neve, lakcíme, a felek és a képviselők elérhetősége, a meghatalmazás napja, mérőóra-állások, a lakás állapota, fotók, a kaució és elszámolása), és a felek képernyőn rajzolt aláírásának képével, amelyet azonosításra nem használunk.
+  </div>
 
   <h2>1. Az adatkezelő</h2>
   <p><strong>Megnevezés:</strong> Kepecs Nátán egyéni vállalkozó<br>
@@ -253,9 +258,9 @@ footer a{color:var(--purple)}
       <td>USA (standard SCCs védelemmel)</td>
     </tr>
     <tr>
-      <td><strong>Bunny Fonts</strong> (bunny.net)</td>
-      <td>Betűtípus betöltése a weboldalon (Inter)</td>
-      <td>EU (Ausztria) — GDPR-kompatibilis</td>
+      <td><strong>Bunny Fonts</strong> (bunny.net), BunnyWay d.o.o.</td>
+      <td>Betűtípus betöltése a weboldalon (Inter) — csak technikai adat (IP-cím)</td>
+      <td>EU (Szlovénia)</td>
     </tr>
     <tr>
       <td><strong>jsDelivr</strong> (cdn.jsdelivr.net)</td>
@@ -298,7 +303,7 @@ footer a{color:var(--purple)}
   <p>Jogai megsértése esetén bírósághoz is fordulhat (GDPR 79. cikk, Infotv. 23. §). A per elbírálása a törvényszék hatáskörébe tartozik; a pert – választása szerint – a lakóhelye vagy tartózkodási helye szerinti törvényszék előtt is megindíthatja.</p>
 
   <h2>6. Sütik (cookie-k) és böngésző-tároló</h2>
-  <p>Az oldal működéséhez szükséges böngésző-tárolót (sessionStorage és localStorage) használunk a bejelentkezési állapot és felhasználói beállítások (nyelv, téma) tárolásához. Ezek kizárólag a saját böngészőjében tárolódnak, szerverre nem kerülnek átküldésre minden kérésnél. Saját HTTP sütit nem állítunk be — kivéve, amikor a Cloudflare biztonsági szolgáltatása (DDoS védelem, Turnstile CAPTCHA) átmeneti, kizárólag biztonsági célú sütit használ (<code>__cf_bm</code>, <code>cf_chl_*</code>), valamint amikor a Stripe fizetési felülete bekapcsol a csalásmegelőzéshez (<code>__stripe_mid</code>, <code>__stripe_sid</code>). Ezek a sütik az ePrivacy irányelv és a GDPR szerint feltétlenül szükségesnek minősülnek, így nem igényelnek hozzájárulást.</p>
+  <p>Az oldal működéséhez szükséges böngésző-tárolót (sessionStorage és localStorage) használunk a bejelentkezési állapot és felhasználói beállítások (nyelv, téma) tárolásához. Ezek kizárólag a saját böngészőjében tárolódnak, szerverre nem kerülnek átküldésre minden kérésnél. Az átadás-átvételi jegyzőkönyvminta oldalán (kezeld.hu/atadas-atveteli-jegyzokonyv-minta) beírt adatokat és hozzáadott fotókat a böngésző csak az Ön eszközén tárolja (localStorage és IndexedDB), amíg Ön nem törli őket. Ezeket a kezeld.hu nem kapja meg. Az ott rajzolt aláírást az oldal nem menti el, az csak a letöltött PDF-be kerül be. Saját HTTP sütit nem állítunk be — kivéve, amikor a Cloudflare biztonsági szolgáltatása (DDoS védelem, Turnstile CAPTCHA) átmeneti, kizárólag biztonsági célú sütit használ (<code>__cf_bm</code>, <code>cf_chl_*</code>), valamint amikor a Stripe fizetési felülete bekapcsol a csalásmegelőzéshez (<code>__stripe_mid</code>, <code>__stripe_sid</code>). Ezek a sütik az ePrivacy irányelv és a GDPR szerint feltétlenül szükségesnek minősülnek, így nem igényelnek hozzájárulást.</p>
   <h3>Marketing-mérés (Meta Pixel) — csak hozzájárulással</h3>
   <p>Ha a süti-sávon az „Elfogadom” gombot választja, a Meta Platforms Ireland Ltd. (Facebook, Instagram) mérőkódját (Meta Pixel) betöltjük. Ez a kezdőlapon (kezeld.hu) az oldalmegtekintést, az alkalmazásban pedig kizárólag a sikeres regisztráció tényét jelzi a Meta felé, hogy hirdetéseink hatékonyságát mérni tudjuk. A bejelentkezés utáni használatot, a rögzített tartalmat (ingatlanok, bérlők, dokumentumok) és a bérlői portált nem méri. Hozzájárulás nélkül, illetve az „Elutasítom” választása esetén a kód nem töltődik be.</p>
   <ul>

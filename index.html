@@ -797,6 +797,7 @@ footer{padding:42px 24px 32px;background:var(--bg-dark);border-top:1px solid var
 }
 
 /* ═══════════ TEAM (Csapat modul) szekció ═══════════ */
+.tm-grid>*{min-width:0}
 .tm-sec{padding:112px 24px 96px;background:linear-gradient(to bottom,var(--bg) 0%,#fff 100%)}
 .tm-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;margin-top:44px}
 .tm-points{list-style:none;padding:0;margin:0}
@@ -1494,6 +1495,7 @@ h1,h2,h3,.problem-tag,.tm-t,.szg-st{text-wrap:balance}
       <a href="/adatvedelem" data-i18n="foot_priv">Adatkezelés</a>
       <a href="#" onclick="openCookieSettings();return false;" data-i18n="foot_cookie">Süti-beállítások</a>
       <a href="/dpa">DPA</a>
+      <a href="/atadas-atveteli-jegyzokonyv-minta" data-i18n="foot_jkv">Jegyzőkönyv minta</a>
       <a href="https://app.kezeld.hu" data-i18n="foot_login">Belépés</a>
     </div>
   </div>
@@ -1723,7 +1725,7 @@ var translations = {
     cta_btn:'Ingyenes próba indítása',
     sticky_cta:'Ingyenes próba indítása',
     foot_copy:'© 2026 kezeld.hu · Kepecs Nátán EV · info@kezeld.hu',
-    foot_aszf:'ÁSZF', foot_priv:'Adatkezelés', foot_login:'Belépés', foot_cookie:'Süti-beállítások',
+    foot_aszf:'ÁSZF', foot_priv:'Adatkezelés', foot_login:'Belépés', foot_cookie:'Süti-beállítások', foot_jkv:'Jegyzőkönyv minta',
     hv2_play:'Nézd meg működés közben',
     fv2_chip:'Befizetve ✓',
     szg_eyebrow:'Szerződésgenerálás',
@@ -1833,7 +1835,7 @@ var translations = {
     cta_btn:'Start free trial',
     sticky_cta:'Start free trial',
     foot_copy:'© 2026 kezeld.hu · Kepecs Nátán sole proprietor · info@kezeld.hu',
-    foot_aszf:'Terms', foot_priv:'Privacy', foot_login:'Sign in', foot_cookie:'Cookie settings',
+    foot_aszf:'Terms', foot_priv:'Privacy', foot_login:'Sign in', foot_cookie:'Cookie settings', foot_jkv:'Handover form (Hungarian)',
     hv2_play:'See it in action',
     fv2_chip:'Paid ✓',
     szg_eyebrow:'Contract generation',
