@@ -112,7 +112,7 @@ async function lead(blob,nev){const a=document.createElement('a');a.href=URL.cre
 /* ---- PDF ---- */
 let kimaradt=0;const tiszta=t=>String(t??'').normalize('NFC').replace(/[\u00a0\u2009\u202f]/g,' ').replace(/[\u00ad\u200b-\u200f\ufe0f\ufeff]/g,'').replace(/[\u2010-\u2012]/g,'-').replace(/[^\n\u0020-\u007e\u00a0-\u0148\u014a-\u017f\u018f\u01a0\u01a1\u01af\u01b0\u01cd-\u01d4\u01e6\u01e7\u0218-\u021b\u0259\u0386-\u038a\u038c\u038e-\u03a1\u03a3-\u03ce\u0400-\u045f\u0490-\u0493\u049a\u049b\u04a2\u04a3\u04ae-\u04b1\u04d8\u04d9\u04e8\u04e9\u1e80-\u1e85\u1e9e\u1ea0-\u1ef9–—‘’“”„•…€≤≥→✓]/gu,()=>{kimaradt=1;return''});
 const be=s=>new Promise((j,r)=>{const e=document.createElement('script');e.src=s;e.onload=j;e.onerror=r;document.head.append(e)});
-let kesz=null;const keszit=()=>kesz||=(async()=>{await be('/jegyzokonyv/jspdf.umd.min.js');await Promise.all([be('/jegyzokonyv/jspdf.plugin.autotable.min.js'),be('/jegyzokonyv/betuk.js')])})().catch(e=>{kesz=null;throw e});
+let kesz=null;const keszit=()=>kesz||=(async()=>{await be('/jspdf.umd.min.js');await Promise.all([be('/jspdf.plugin.autotable.min.js'),be('/betuk.js')])})().catch(e=>{kesz=null;throw e});
 const nap=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?`${m[1]}. ${m[2]}. ${m[3]}.`:(d||'')};
 function pdf(){
  const D=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true}),B=window.JKV_BETU,Z=[4,120,87],L=17,W=176;
