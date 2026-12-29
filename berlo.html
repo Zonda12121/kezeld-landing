@@ -197,10 +197,10 @@ body{font-family:'Inter','-apple-system',BlinkMacSystemFont,'Segoe UI',Roboto,sa
     <div id="ing-badge" class="ing-badge" style="display:none">📍 <span id="ing-cim" translate="no" class="notranslate"></span></div>
   </div>
 
-  <div id="token-expiry-banner" style="display:none;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-text);border-radius:var(--r-md);padding:12px 16px;margin-bottom:16px;font-size:13px;font-weight:600;line-height:1.5"></div>
+  <div id="berlet-sav" role="status" style="display:none;background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-text);border-radius:var(--r-md);padding:12px 16px;margin-bottom:16px;font-size:13px;font-weight:600;line-height:1.5"></div>
 
   <div id="err-state" class="error-state" style="display:none">
-    <h2 data-t="Érvénytelen vagy lejárt link">Érvénytelen vagy lejárt link</h2>
+    <h2 id="err-cim" data-t="Érvénytelen vagy lejárt link">Érvénytelen vagy lejárt link</h2>
     <p id="err-msg" data-t="A link nem érvényes. Ha kérdésed van, kérlek vedd fel a kapcsolatot a bérbeadóddal.">A link nem érvényes. Ha kérdésed van, kérlek vedd fel a kapcsolatot a bérbeadóddal.</p>
   </div>
 
@@ -562,8 +562,12 @@ const DICT_EN = {
   "🔥 Víz meleg (m³)": "🔥 Hot water (m³)",
   "Fénykép a mérőóráról (opcionális)": "Photo of the meter (optional)",
   "Fénykép készítése / kiválasztása": "Take or choose a photo",
-  "A linked ma lejár — kérlek vedd fel a kapcsolatot a bérbeadóddal egy új linkért.": "Your link expires today — please contact your landlord for a new one.",
-  "A linked %N% nap múlva lejár — kérj a bérbeadódtól új linket időben.": "Your link expires in %N% days — ask your landlord for a new one in good time.",
+  "A bérleted véget ért": "Your lease has ended",
+  "A bérleted véget ért, ez az oldal már nem érhető el. Ha kérdésed van, keresd a bérbeadódat.": "Your lease has ended and this page is no longer available. If you have a question, please contact your landlord.",
+  "Itt rendezheted, ami a bérleted után még hátravan.": "Here you can settle what is left after your lease.",
+  "Itt azt látod, amit fizetned kell.": "Here you can see what you have to pay.",
+  "A bérleted véget ért (%V%). Ezen az oldalon %U%-ig látod a tartozásodat, írhatsz a bérbeadódnak, és leadhatod a záró óraállást.": "Your lease has ended (%V%). Until %U% you can still see what you owe here, message your landlord and submit your final meter reading.",
+  "A bérleted kezdete: %K%. Az iratok, az üzenetek és a hibabejelentés akkor nyílnak meg.": "Your lease starts on %K%. Documents, messages and fault reports will open then.",
   "A fájl maximum 10 MB lehet.": "The file must be no larger than 10 MB.",
   "Csak képet tölthetsz fel.": "You can only upload an image.",
   "Fotó feltöltési hiba": "Photo upload error",
@@ -1091,6 +1095,24 @@ async function compressImageBerlo(file){
   }catch(_){ return file; }
 }
 
+// ── A bérlet állapota (a szerver adja, /berlo/info): "elo" · "jovo" = még nem kezdődött el · "uto" = véget ért, 30 napig ──
+let _berlet = null;
+const _FUL_JOG = {fizetnivalo:'fizet', uzenetek:'uzenet', meroora:'mero', hiba:'hiba', dokumentumok:'irat'};
+function _fulSzabad(ful){ return !_berlet || !Array.isArray(_berlet.funkciok) || _berlet.funkciok.includes(_FUL_JOG[ful]); }
+function _napSzoveg(iso){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ''); if(!m) return '';
+  return _lang === 'en' ? new Date(iso.slice(0,10)+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) : m[1]+'. '+m[2]+'. '+m[3];
+}
+function _fejAl(){
+  const a = _berlet && _berlet.allapot;
+  return a === 'uto' ? t('Itt rendezheted, ami a bérleted után még hátravan.') : a === 'jovo' ? t('Itt azt látod, amit fizetned kell.') : t('Itt írhatsz a bérbeadódnak, küldhetsz mérőórát, jelezhetsz hibát.');
+}
+function _berletSav(){
+  const e = document.getElementById('berlet-sav'), a = _berlet && _berlet.allapot; if(!e) return;
+  const sz = a === 'uto' ? t('A bérleted véget ért (%V%). Ezen az oldalon %U%-ig látod a tartozásodat, írhatsz a bérbeadódnak, és leadhatod a záró óraállást.').replace('%V%',_napSzoveg(_berlet.vege)).replace('%U%',_napSzoveg(_berlet.utolso_nap))
+    : a === 'jovo' ? t('A bérleted kezdete: %K%. Az iratok, az üzenetek és a hibabejelentés akkor nyílnak meg.').replace('%K%',_napSzoveg(_berlet.kezd)) : '';
+  e.textContent = sz; e.style.display = sz ? 'block' : 'none';
+}
 async function init(){
   // Először alkalmazzuk a tárolt nyelvet — még auth előtt is működnie kell
   applyLang();
@@ -1103,11 +1125,12 @@ async function init(){
     const r = await fetch(BACKEND+'/berlo/info?token='+encodeURIComponent(TOKEN));
     if(!r.ok){
       const j = await r.json().catch(()=>({}));
-      throw new Error(j.error || t('Érvénytelen link'));
+      throw Object.assign(new Error(t(j.error) || t('Érvénytelen link')), {kod:j.kod, eredeti:j.error});
     }
     const data = await r.json();
     _berlo = data.berlo;
     _ingatlan = data.ingatlan;
+    _berlet = data.berlet || null;
     // Ha a bérlő még sosem váltott nyelvet ezen a gépen, a portál a beállított értesítési nyelven nyílik
     try{ if(!localStorage.getItem('kezeld_berlo_lang') && data.berlo && data.berlo.portal_language==='en' && _lang!=='en'){ _lang='en'; applyLang(); } }catch(_){}
     renderErt(data.ertesites);
@@ -1118,25 +1141,16 @@ async function init(){
     hdrTitle.textContent = t('Szia') + ' ' + (_berlo.nev || '') + '!';
     const hdrSub = document.getElementById('hdr-sub');
     hdrSub.removeAttribute('data-t');
-    hdrSub.textContent = t('Itt írhatsz a bérbeadódnak, küldhetsz mérőórát, jelezhetsz hibát.');
+    hdrSub.textContent = _fejAl();
     if(_ingatlan && _ingatlan.cim){
       document.getElementById('ing-cim').textContent = _ingatlan.cim;
       document.getElementById('ing-badge').style.display = 'inline-flex';
     }
     document.getElementById('main-content').style.display = 'block';
 
-    // Token lejárati figyelmeztetés
-    if(data.token && data.token.expires_soon){
-      const banner = document.getElementById('token-expiry-banner');
-      if(banner){
-        const daysLeft = data.token.days_left || 0;
-        const msg = (daysLeft <= 0)
-          ? t('A linked ma lejár — kérlek vedd fel a kapcsolatot a bérbeadóddal egy új linkért.')
-          : t('A linked %N% nap múlva lejár — kérj a bérbeadódtól új linket időben.').replace('%N%', daysLeft);
-        banner.textContent = '⚠️ ' + msg;
-        banner.style.display = 'block';
-      }
-    }
+    // Csak azok a fülek látszanak, amelyeket a bérlet állapota szerint elér (a tiltást a szerver végzi)
+    document.querySelectorAll('.tab[data-tab]').forEach(f => { if(!_fulSzabad(f.dataset.tab)) f.style.display = 'none'; });
+    _berletSav();
 
     // Default hónap a mérőóra fülnél: aktuális hónap
     const now = new Date();
@@ -1146,13 +1160,17 @@ async function init(){
     // Alapból a Fizetnivalók fül aktív — ezt töltjük be először
     loadFizetnivalo();
     // Az Üzeneteket háttérben betöltjük, hogy a fülre váltáskor azonnal kész legyen
-    loadUzenetek();
+    if(_fulSzabad('uzenetek')) loadUzenetek();
     // Levélből érkezve (?tab=meroora) egyből a megfelelő fül nyílik meg
     { const _ful = params.get('tab');
-      if(_ful && ['fizetnivalo','uzenetek','meroora','hiba','dokumentumok'].includes(_ful) && document.getElementById('content-'+_ful)) switchTab(_ful); }
+      if(_ful && ['fizetnivalo','uzenetek','meroora','hiba','dokumentumok'].includes(_ful) && _fulSzabad(_ful) && document.getElementById('content-'+_ful)) switchTab(_ful); }
   }catch(e){
     document.getElementById('err-state').style.display = 'block';
-    document.getElementById('err-msg').textContent = e.message;
+    // data-t is, hogy nyelvváltáskor is a jó szöveg maradjon
+    const cim = document.getElementById('err-cim'), sz = document.getElementById('err-msg');
+    if(e.kod === 'berlet_vege'){ cim.setAttribute('data-t','A bérleted véget ért'); cim.textContent = t('A bérleted véget ért'); }
+    if(e.eredeti) sz.setAttribute('data-t', e.eredeti);
+    sz.textContent = e.message;
   }
 }
 
@@ -1165,7 +1183,8 @@ applyLang = function(){
     const hdrTitle = document.getElementById('hdr-title');
     if(hdrTitle){ hdrTitle.removeAttribute('data-t'); hdrTitle.textContent = t('Szia') + ' ' + (_berlo.nev || '') + '!'; }
     const hdrSub = document.getElementById('hdr-sub');
-    if(hdrSub){ hdrSub.removeAttribute('data-t'); hdrSub.textContent = t('Itt írhatsz a bérbeadódnak, küldhetsz mérőórát, jelezhetsz hibát.'); }
+    if(hdrSub){ hdrSub.removeAttribute('data-t'); hdrSub.textContent = _fejAl(); }
+    _berletSav();
   }
 };
 
