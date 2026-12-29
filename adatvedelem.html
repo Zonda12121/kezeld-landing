@@ -54,7 +54,7 @@ footer a{color:var(--purple)}
 
 <div class="doc-wrap">
   <h1>Adatkezelési Tájékoztató</h1>
-  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. december 26. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
+  <p class="doc-meta">Hatályos: 2026. május 27-től &nbsp;·&nbsp; Utolsó módosítás: 2026. december 29. &nbsp;·&nbsp; Az EU 2016/679 rendelet (GDPR) alapján</p>
 
   <div class="info-box">
     <strong>Változás 2027. január 12-től.</strong> A 2. pont „Felhasználói tartalom” sora kiegészül az átadás-átvételi jegyzőkönyvek adataival (a felek, a képviselők és a tanúk neve, lakcíme, a felek és a képviselők elérhetősége, a bérlő személyazonosító okmányának száma, mérőóra-állások, a lakás állapota, fotók, a kaució és elszámolása), és a felek képernyőn rajzolt aláírásának képével, amelyet azonosításra nem használunk.
@@ -106,7 +106,7 @@ footer a{color:var(--purple)}
       <td>Bérlő egyedi belépési tokenje (portal_token), aktivitási állapot</td>
       <td>Bérlő token-alapú azonosítása a portálon (regisztráció nélkül)</td>
       <td>Szerződés teljesítése, jogos érdek</td>
-      <td>Amíg a bérbeadó a bérlőt nyilvántartja; a link legfeljebb 365 napig érvényes, és nem használható, amíg a bérbeadónak nincs érvényes próbaidőszaka vagy előfizetése; legkésőbb a bérbeadó fiókjának törlésével törlődik</td>
+      <td>Amíg a bérbeadó a bérlőt nyilvántartja. A link a bérlet végét követő 30. napig használható, határozatlan idejű bérletnél a bérlet ideje alatt. Ha a bérbeadó a bérlőt inaktívra állítja, vagy a linket kikapcsolja, azonnal megszűnik. Nem használható, amíg a bérbeadónak nincs érvényes próbaidőszaka vagy előfizetése. Legkésőbb a bérbeadó fiókjának törlésével törlődik</td>
     </tr>
     <tr>
       <td>Bérlő–bérbeadó kommunikáció</td>
@@ -282,10 +282,12 @@ footer a{color:var(--purple)}
     <li>havi mérőóra állások beküldése (opcionális fotóval);</li>
     <li>hibabejelentés (opcionális fotóval);</li>
     <li>esedékes bérleti díj és közüzemi számla megtekintése;</li>
-    <li>befizetés-igazoló (bizonylat) feltöltése.</li>
+    <li>befizetés-igazoló (bizonylat) feltöltése;</li>
+    <li>a közös költség megtekintése, ha azt a bérlő fizeti;</li>
+    <li>a bérbeadó által név szerint vele megosztott iratok megtekintése, amíg a bérlete él.</li>
   </ul>
   <p>A bérlő által megadott adatokat a kezeld.hu kizárólag a bérbeadó (Felhasználó) megbízásából és nevében kezeli. A bérbeadó az adatkezelő ezen adatok tekintetében; a kezeld.hu adatfeldolgozóként jár el (lásd <a href="/dpa">Adatfeldolgozói Szerződés</a>).</p>
-  <p>A bérlői portál hozzáférése token-alapú, regisztráció nem szükséges. A token kriptográfiailag erős (192-bit véletlen). A bérleti jogviszony megszűnésekor a bérbeadó a tokent deaktiválhatja vagy újat generálhat; a régi link ettől fogva nem használható. A link 365 nap után automatikusan lejár, és nem használható, amíg a bérbeadónak nincs érvényes próbaidőszaka vagy előfizetése. A bérbeadó fiókjának törlésével a bérlői adatok is törlődnek.</p>
+  <p>A bérlői portál hozzáférése token-alapú, regisztráció nem szükséges. A token kriptográfiailag erős (192-bit véletlen). A bérleti jogviszony megszűnésekor a bérbeadó a tokent deaktiválhatja vagy újat generálhat; a régi link ettől fogva nem használható. A bérlő egy iratot csak akkor lát, ha a bérbeadó név szerint megosztotta vele, és csak amíg a bérlete él. A bérlet vége után a link még 30 napig él. Ezalatt a bérlő a saját tartozását látja, üzenhet, igazolást tölthet fel, és leadhatja a záró óraállást. Iratot már nem lát, hibát nem jelenthet be. Ha a bérbeadó a bérlőt inaktívra állítja, vagy a linket kikapcsolja, a link azonnal megszűnik. A link akkor sem használható, amíg a bérbeadónak nincs érvényes próbaidőszaka vagy előfizetése. A bérbeadó fiókjának törlésével a bérlői adatok is törlődnek.</p>
   <p>Bérlő törlése esetén a kapcsolódó pénzügyi és kommunikációs előzmények (díjak, számlák, üzenetek, bizonylatok) a jogi és számviteli megőrzési kötelezettségek miatt — anonimizált név-archívummal — fennmaradnak.</p>
 
   <h2>5. Az érintett jogai</h2>

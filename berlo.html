@@ -534,7 +534,15 @@ const DICT_EN = {
   'Max 10 MB': 'Max 10 MB',
   'Max 8 MB': 'Max 8 MB',
   'Csatolási hiba': 'Attachment error',
-  '🎉 Minden ki van fizetve!': '🎉 All paid!',
+  'Újra': 'Retry',
+  'Az appban most nincs nyitott tételed.': 'You have no open items in the app right now.',
+  'Most nem tudjuk betölteni a fizetnivalóidat.': 'We can’t load your payments right now.',
+  'A bérleti díjakat most nem tudtuk betölteni.': 'We couldn’t load the rent items right now.',
+  'A közüzemi számlákat most nem tudtuk betölteni.': 'We couldn’t load the utility bills right now.',
+  'A közös költséget most nem tudtuk betölteni.': 'We couldn’t load the common costs right now.',
+  'Ellenőrizd az internetet, és próbáld újra.': 'Check your internet connection and try again.',
+  'Próbáld újra egy perc múlva.': 'Try again in a minute.',
+  'Ezt most nem tudtuk betölteni.': 'We couldn’t load this right now.',
   '✓ Befizetve': '✓ Paid',
   '✓ Befizettem — igazolással': '✓ I have paid — with proof',
   '💳 Átutaltam — igazolással': '💳 Paid by transfer — with proof',
@@ -727,16 +735,33 @@ function switchTab(name){
 }
 
 // ── Fizetnivalók (bérleti díj + közüzemi számlák) ─────────────────────────
+// Egy lista lekérése. _hiba: nem jött meg (hálózat, szerverhiba, 429). _tilt: a szerver szabálya szerint ez most nem jár
+// (403, pl. beköltözés előtt a közös költség) — ez nem hiba, csak üres.
+async function _fizLeker(ut){
+  try{
+    const r = await fetch(BACKEND+'/berlo/'+ut+'?token='+encodeURIComponent(TOKEN));
+    if(r.status === 403){ const j = await r.json().catch(()=>({})); return {_tilt:(j&&j.error)||t('Hiba')}; }
+    if(!r.ok) return {_hiba:r.status};
+    const j = await r.json();
+    return (j && typeof j === 'object') ? j : {_hiba:1};
+  }catch(_){ return {_hiba:1}; }
+}
 async function loadFizetnivalo(){
   const listEl = document.getElementById('fiz-list');
   const histEl = document.getElementById('fiz-history');
   listEl.innerHTML = '<div class="empty">'+t('Betöltés...')+'</div>';
   try{
     const [dijRes, kuzRes, kozRes] = await Promise.all([
-      fetch(BACKEND+'/berlo/dijak?token='+encodeURIComponent(TOKEN)).then(r=>r.json()).catch(()=>({dijak:[]})),
-      fetch(BACKEND+'/berlo/kozuzemi?token='+encodeURIComponent(TOKEN)).then(r=>r.json()).catch(()=>({szamlak:[]})),
-      fetch(BACKEND+'/berlo/kozos?token='+encodeURIComponent(TOKEN)).then(r=>r.json()).catch(()=>({kozos:[]})),
+      _fizLeker('dijak'), _fizLeker('kozuzemi'), _fizLeker('kozos'),
     ]);
+    // (2026-12-29) Ami nem jött le, arról nem állítunk semmit: korábban a hiba üres listának látszott, és a tartozó bérlő
+    // azt olvasta, hogy minden ki van fizetve.
+    const hianyzik = [[dijRes,'A bérleti díjakat most nem tudtuk betölteni.'],[kuzRes,'A közüzemi számlákat most nem tudtuk betölteni.'],
+      [kozRes,'A közös költséget most nem tudtuk betölteni.']].filter(x => x[0]._hiba).map(x => t(x[1]));
+    const tilt = [dijRes,kuzRes,kozRes].every(x => x._tilt) ? dijRes._tilt : '';
+    const sokKeres = [dijRes,kuzRes,kozRes].some(x => x._hiba === 429);
+    const ujra = '<br><button class="btn btn-p" style="margin-top:12px;font-size:13px;padding:9px 20px" onclick="loadFizetnivalo()">'+t('Újra')+'</button>';
+    const mitTegyen = t(sokKeres ? 'Próbáld újra egy perc múlva.' : 'Ellenőrizd az internetet, és próbáld újra.');
     const dijak = (dijRes.dijak || []).map(d => ({
       type:'dij',
       id: d.id,
@@ -797,7 +822,7 @@ async function loadFizetnivalo(){
       return Math.round((d - today0)/86400000) <= 3;
     });
     const badge = document.getElementById('fiz-badge');
-    if(badge){
+    if(badge && !(hianyzik.length && !urgent.length)){   // (ha valami nem jött le, a korábbi szám marad)
       if(urgent.length > 0){
         badge.textContent = urgent.length;
         badge.style.display = 'inline-block';
@@ -807,8 +832,11 @@ async function loadFizetnivalo(){
     }
 
     // Open list
-    if(!open.length){
-      listEl.innerHTML = '<div class="empty">'+t('🎉 Minden ki van fizetve!')+'</div>';
+    if(!open.length && hianyzik.length){
+      listEl.innerHTML = '<div class="empty" role="alert" style="color:var(--red-text)">'
+        +(hianyzik.length === 3 ? t('Most nem tudjuk betölteni a fizetnivalóidat.') : hianyzik.map(escapeHtml).join('<br>'))+' '+mitTegyen+ujra+'</div>';
+    } else if(!open.length){
+      listEl.innerHTML = '<div class="empty">'+(tilt ? escapeHtml(tilt) : t('Az appban most nincs nyitott tételed.'))+'</div>';
     } else {
       // Esedékesség szerint sorba
       open.sort((a,b) => (a.esedekesseg||'').localeCompare(b.esedekesseg||''));
@@ -862,11 +890,13 @@ async function loadFizetnivalo(){
           +'<input type="file" id="biz-file-'+x.type+'-'+x.id+'" accept=".pdf,image/*" style="display:none" onchange="onBizonylatSelected(this,\''+x.type+'\','+x.id+')">'
         +'</div>';
       }).join('');
+      if(hianyzik.length) listEl.insertAdjacentHTML('afterbegin','<div role="alert" style="background:var(--red-bg);color:var(--red-text);border-radius:8px;padding:11px 14px;margin-bottom:12px;font-size:13px;line-height:1.45">'
+        +hianyzik.map(escapeHtml).join('<br>')+' '+mitTegyen+ujra+'</div>');
     }
 
     // History list
     if(!paid.length){
-      histEl.innerHTML = '<div class="empty">'+t('Nincs előzmény')+'</div>';
+      histEl.innerHTML = '<div class="empty">'+t(hianyzik.length ? 'Ezt most nem tudtuk betölteni.' : 'Nincs előzmény')+'</div>';
     } else {
       histEl.innerHTML = paid.slice(0, 15).map(x => {
         const szamlaLinkH = x.szamla_url
