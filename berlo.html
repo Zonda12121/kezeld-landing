@@ -1749,7 +1749,7 @@ async function loadDokumentumok(){
       return '<a class="dok-item" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' +
         '<div class="dok-icon">' + ico + '</div>' +
         '<div style="flex:1;min-width:0">' +
-        '<div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + escapeHtml(d.nev || t('Dokumentum')) + '</div>' +
+        '<div style="font-size:13.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere">' + escapeHtml(d.nev || t('Dokumentum')) + '</div>' +
         (d.tipus ? '<div style="font-size:11.5px;color:var(--text-sec)">' + escapeHtml(d.tipus) + '</div>' : '') +
         '</div></a>';
     }).join('');
